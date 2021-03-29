@@ -98,7 +98,7 @@ func getHelperRecursive(userValue, src reflect.Value) {
 		getHelperRecursive(newValueCreatedAsSrcType, src)
 
 		// now assign the newly created value to userValue
-		setValueAt(userValue, newValueCreatedAsSrcType)
+		setPrivateValueAt(userValue, newValueCreatedAsSrcType)
 
 	case reflect.Struct: // userValue is struct
 		if src.Kind() == reflect.Ptr {
@@ -152,7 +152,7 @@ func getHelperRecursive(userValue, src reflect.Value) {
 		// create new array ptr
 		newArrayPtr := reflect.New(src.Type())
 		newArray := newArrayPtr.Elem()
-		setValueAt(userValue, newArray)
+		setPrivateValueAt(userValue, newArray)
 
 		for i := 0; i < arrayLen; i++ {
 			getHelperRecursive(userValue.Index(i), src.Index(i))
@@ -162,24 +162,6 @@ func getHelperRecursive(userValue, src reflect.Value) {
 		readableSrc := reflect.NewAt(src.Type(),
 			unsafe.Pointer(src.UnsafeAddr())).Elem()
 
-		setValueAt(userValue, readableSrc)
+		setPrivateValueAt(userValue, readableSrc)
 	}
-}
-
-func setValueAt(field, value reflect.Value) {
-	fieldType := field.Type()
-	valueType := value.Type()
-
-	if valueType != fieldType {
-		// value type is not convertible, abort
-		if !valueType.ConvertibleTo(fieldType) {
-			return
-		}
-
-		value = value.Convert(fieldType)
-	}
-
-	reflect.NewAt(fieldType, unsafe.Pointer(field.UnsafeAddr())).
-		Elem().
-		Set(value)
 }

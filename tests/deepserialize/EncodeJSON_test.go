@@ -1,9 +1,11 @@
 package deepserialize_test
 
 import (
-	. "github.com/smartystreets/goconvey/convey"
-	"gitlab.com/evatix-go/reflecthelper/deepserialize"
 	"testing"
+
+	. "github.com/smartystreets/goconvey/convey"
+
+	"gitlab.com/evatix-go/reflecthelper/deepserialize"
 )
 
 // TODO: organize the tests

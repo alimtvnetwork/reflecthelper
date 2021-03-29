@@ -5,12 +5,19 @@ import (
 	"unsafe"
 
 	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
+	"gitlab.com/evatix-go/reflecthelper/internal/fieldname"
 )
 
-// ToActual assigns each field in actual struct with the corresponding fields from the model struct
+// ToActual assigns each field in actual struct with the
+// corresponding fields from the model struct
 //
 // Assuming model struct has Exported fields and actual struct has unexported fields
 // with the same name and same type
+//
+// Contract violation:
+//		we are assigning from model which should have only exported
+// 		fields. But it turns out we've got an unexported field here.
+// 		let's register error and ignore this field
 func ToActual(model, actualPtr interface{}) (*FieldsErrorMap, error) {
 	actualValue := reflect.ValueOf(actualPtr)
 
@@ -52,10 +59,10 @@ func ToActual(model, actualPtr interface{}) (*FieldsErrorMap, error) {
 
 	for i := 0; i < actualNumFields; i++ {
 		// we are assigning to actual from model
-		actualField := actualValue.Field(i)
+		actualFieldValue := actualValue.Field(i)
 		actualFieldName := actualType.Field(i).Name
 
-		modelFieldName, err := toExportedField(actualFieldName)
+		modelFieldName, err := fieldname.TranspileToPublic(actualFieldName)
 
 		// field is empty
 		if err != nil {
@@ -66,19 +73,19 @@ func ToActual(model, actualPtr interface{}) (*FieldsErrorMap, error) {
 
 		// no matching field found
 		if !hasField {
-			err := newCastError(errFieldIsNotPresentIn, modelTypeString)
-			errMap.AddError(actualFieldName, err)
+			err2 := errmsg.FieldIsNotPresentIn.Error(modelTypeString)
+			errMap.AddError(actualFieldName, err2)
 
 			continue
 		}
 
 		// contract violation:
 		//		we are assigning from model which should have only exported
-		// 		fields. But it turns out we've got an unexported field here.
-		// 		let's register error and ignore this field
+		//		fields. But it turns out we've got an unexported field here.
+		//		let's register error and ignore this field
 		if modelStructFieldPtr.PkgPath != "" {
-			err := newCastError(errFieldIsNotExportedIn, modelTypeString)
-			errMap.AddError(actualFieldName, err)
+			err2 := errmsg.FieldIsNotExportedIn.Error(modelTypeString)
+			errMap.AddError(actualFieldName, err2)
 
 			continue
 		}
@@ -86,35 +93,39 @@ func ToActual(model, actualPtr interface{}) (*FieldsErrorMap, error) {
 		// get the field
 		modelField := modelValue.FieldByIndex(modelStructFieldPtr.Index)
 
-		// this field is not found in model but present in actual
+		// this field is not found in
+		// model but present in actual
 		if !modelField.IsValid() {
-			// this shouldn't happen, because we've checked this above with type
-			// we may remove this check
-			err := newCastError(errFieldIsNotPresentIn, modelTypeString)
-			errMap.AddError(actualFieldName, err)
+			// TODO : this shouldn't happen,
+			//  because we've checked this above with type
+			//  we may remove this check
+			err2 := errmsg.FieldIsNotPresentIn.Error(modelTypeString)
+			errMap.AddError(actualFieldName, err2)
 
 			continue
 		}
 
 		// value found in model, but value is nil
 		if isNil(modelField) {
-			err := newCastError(errFieldIsNilIn, modelTypeString)
-			errMap.AddError(actualFieldName, err)
+			err2 := errmsg.FieldIsNilIn.Error(modelTypeString)
+			errMap.AddError(actualFieldName, err2)
 
 			continue
 		}
 
 		// type mismatch, but field names are the same
-		if actualField.Type() != modelField.Type() {
-			err := newCastError(errFieldTypeMismatch,
+		if actualFieldValue.Type() != modelField.Type() {
+			err2 := errmsg.FieldTypeMismatch.Error(
 				modelField.Type().String(), modelTypeString,
-				actualField.Type().String(), actualTypeString)
-			errMap.AddError(actualFieldName, err)
+				actualFieldValue.Type().String(), actualTypeString)
+			errMap.AddError(actualFieldName, err2)
 
 			continue
 		}
 
-		reflect.NewAt(actualField.Type(), unsafe.Pointer(actualField.UnsafeAddr())).
+		reflect.NewAt(
+			actualFieldValue.Type(),
+			unsafe.Pointer(actualFieldValue.UnsafeAddr())).
 			Elem().
 			Set(modelField)
 	}

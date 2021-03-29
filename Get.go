@@ -6,29 +6,33 @@ import (
 	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
 )
 
-// Get gets data from src and populate userObj
-func Get(userObj interface{}, originalObj interface{}) error {
-	// originalObj is nil, do nothing
-	if originalObj == nil {
+// Get gets the data in to out by using reflection
+//
+// Example
+//  TODO example
+//
+func Get(in interface{}, out interface{}) error {
+	// in is nil, do nothing
+	if in == nil {
 		return nil
 	}
 
-	originalValue := reflect.ValueOf(originalObj)
-	userValue := reflect.ValueOf(userObj)
+	valueOfIn := reflect.ValueOf(in)
+	valueOfOut := reflect.ValueOf(out)
 
-	if userValue.Kind() != reflect.Ptr {
-		return errmsg.ExpectedButFound(reflect.Ptr, userValue.Kind())
+	if valueOfOut.Kind() != reflect.Ptr {
+		return errmsg.ExpectedButFound(reflect.Ptr, valueOfOut.Kind())
 	}
 
 	// to support unexported struct
-	if originalValue.Kind() != reflect.Ptr {
-		srcCopyPtr := reflect.New(originalValue.Type())
-		srcCopyPtr.Elem().Set(originalValue)
-		originalValue = srcCopyPtr
+	if valueOfIn.Kind() != reflect.Ptr {
+		srcCopyPtr := reflect.New(valueOfIn.Type())
+		srcCopyPtr.Elem().Set(valueOfIn)
+		valueOfIn = srcCopyPtr
 	}
 
-	readableSrc := originalValue.Elem()
-	getHelperRecursive(userValue.Elem(), readableSrc)
+	readableSrc := valueOfIn.Elem()
+	getHelperRecursive(valueOfOut.Elem(), readableSrc)
 
 	return nil
 }

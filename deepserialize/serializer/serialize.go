@@ -5,18 +5,18 @@ package serializer
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/datatype"
-	"gitlab.com/evatix-go/reflecthelper/generictype"
 	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
 	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/reflecterr"
+	"gitlab.com/evatix-go/reflecthelper/isreflect"
+	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
+	"gitlab.com/evatix-go/reflecthelper/reflecttype"
 )
 
 // will decide later whether should we keep this
-func encodePrimitive(v reflect.Value) (*generictype.GenericPrimitive, error) {
+func encodePrimitive(v reflect.Value) (*reflecttype.GenericPrimitive, error) {
 	switch v.Kind() {
 	case reflect.Bool:
-		genericPrimitive := &generictype.GenericPrimitive{
+		genericPrimitive := &reflecttype.GenericPrimitive{
 			Value:          v.Bool(),
 			ReflectionType: reflect.Bool.String(),
 		}
@@ -24,7 +24,7 @@ func encodePrimitive(v reflect.Value) (*generictype.GenericPrimitive, error) {
 		return genericPrimitive, nil
 
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		genericPrimitive := &generictype.GenericPrimitive{
+		genericPrimitive := &reflecttype.GenericPrimitive{
 			Value:          v.Int(),
 			ReflectionType: reflect.Int.String(),
 		}
@@ -32,7 +32,7 @@ func encodePrimitive(v reflect.Value) (*generictype.GenericPrimitive, error) {
 		return genericPrimitive, nil
 
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		genericPrimitive := &generictype.GenericPrimitive{
+		genericPrimitive := &reflecttype.GenericPrimitive{
 			Value:          v.Uint(),
 			ReflectionType: reflect.Uint.String(),
 		}
@@ -40,7 +40,7 @@ func encodePrimitive(v reflect.Value) (*generictype.GenericPrimitive, error) {
 		return genericPrimitive, nil
 
 	case reflect.Float32, reflect.Float64:
-		genericPrimitive := &generictype.GenericPrimitive{
+		genericPrimitive := &reflecttype.GenericPrimitive{
 			Value:          v.Float(),
 			ReflectionType: reflect.Float32.String(),
 		}
@@ -48,7 +48,7 @@ func encodePrimitive(v reflect.Value) (*generictype.GenericPrimitive, error) {
 		return genericPrimitive, nil
 
 	case reflect.String:
-		genericPrimitive := &generictype.GenericPrimitive{
+		genericPrimitive := &reflecttype.GenericPrimitive{
 			Value:          v.String(),
 			ReflectionType: reflect.String.String(),
 		}
@@ -60,12 +60,12 @@ func encodePrimitive(v reflect.Value) (*generictype.GenericPrimitive, error) {
 	}
 }
 
-func encodeAny(rv reflect.Value) (*generictype.Arbitrary, *reflecterr.Wrapper) {
-	errWrapper := reflecterr.New()
+func encodeAny(rv reflect.Value) (*reflecttype.Arbitrary, *reflecterrs.Wrapper) {
+	errWrapper := reflecterrs.New()
 
 	switch kind := rv.Kind(); kind {
 	case reflect.Invalid:
-		errWrapper.Add(defaulterr.ErrEncodingInvalidType)
+		errWrapper.Add(defaulterr.EncodingInvalidType)
 
 		return nil, errWrapper
 
@@ -81,7 +81,7 @@ func encodeAny(rv reflect.Value) (*generictype.Arbitrary, *reflecterr.Wrapper) {
 			return nil, errWrapper
 		}
 
-		return generictype.NewGenericSlice(encodedSlice), errWrapper
+		return reflecttype.NewArbitrarySlice(encodedSlice), errWrapper
 	case reflect.Struct:
 		encodedStruct, errStruct := encodeStruct(rv)
 
@@ -91,7 +91,7 @@ func encodeAny(rv reflect.Value) (*generictype.Arbitrary, *reflecterr.Wrapper) {
 			return nil, errWrapper
 		}
 
-		return generictype.NewGenericStruct(encodedStruct), errWrapper
+		return reflecttype.NewArbitraryStruct(encodedStruct), errWrapper
 	case reflect.Map:
 		encodedMap, errMap := encodeMap(rv)
 
@@ -101,14 +101,14 @@ func encodeAny(rv reflect.Value) (*generictype.Arbitrary, *reflecterr.Wrapper) {
 			return nil, errWrapper
 		}
 
-		return generictype.NewGenericMap(encodedMap), errWrapper
+		return reflecttype.NewArbitraryMap(encodedMap), errWrapper
 	case reflect.Ptr:
 		return encodeAny(rv.Elem())
 
 	case reflect.Interface:
 		return encodeAny(rv.Elem())
 	default:
-		if datatype.IsPrimitive(kind) {
+		if isreflect.Primitive(kind) {
 			primitiveType, err := encodePrimitive(rv)
 
 			if err != nil {
@@ -117,7 +117,7 @@ func encodeAny(rv reflect.Value) (*generictype.Arbitrary, *reflecterr.Wrapper) {
 				return nil, errWrapper
 			}
 
-			return generictype.NewGenericPrimitive(primitiveType), errWrapper
+			return reflecttype.NewArbitraryPrimitive(primitiveType), errWrapper
 		}
 
 		errWrapper.Add(errmsg.ExpectedPrimitiveButFound(kind))
@@ -130,10 +130,10 @@ func encodeAny(rv reflect.Value) (*generictype.Arbitrary, *reflecterr.Wrapper) {
 	return nil, errWrapper
 }
 
-func encodeMap(mapValue reflect.Value) (*generictype.GenericMap, *reflecterr.Wrapper) {
-	encodeMapErr := reflecterr.New()
+func encodeMap(mapValue reflect.Value) (*reflecttype.GenericMap, *reflecterrs.Wrapper) {
+	encodeMapErr := reflecterrs.New()
 
-	resultEntrySlice := make([]*generictype.KeyValuePair, mapValue.Len())
+	resultEntrySlice := make([]*reflecttype.KeyValuePair, mapValue.Len())
 	mapIter := mapValue.MapRange()
 
 	i := 0
@@ -155,7 +155,7 @@ func encodeMap(mapValue reflect.Value) (*generictype.GenericMap, *reflecterr.Wra
 			continue
 		}
 
-		resultEntrySlice[i] = &generictype.KeyValuePair{
+		resultEntrySlice[i] = &reflecttype.KeyValuePair{
 			Key:   key,
 			Value: value,
 		}
@@ -163,7 +163,7 @@ func encodeMap(mapValue reflect.Value) (*generictype.GenericMap, *reflecterr.Wra
 		i++
 	}
 
-	genericMap := &generictype.GenericMap{
+	genericMap := &reflecttype.GenericMap{
 		ResultKeyValuePairSlice: &resultEntrySlice,
 		ReflectionType:          mapValue.Kind().String(),
 	}
@@ -171,8 +171,8 @@ func encodeMap(mapValue reflect.Value) (*generictype.GenericMap, *reflecterr.Wra
 	return genericMap, encodeMapErr
 }
 
-func encodeSlice(sliceValue reflect.Value) (*generictype.GenericSlice, *reflecterr.Wrapper) {
-	encodeSliceErr := reflecterr.New()
+func encodeSlice(sliceValue reflect.Value) (*reflecttype.GenericSlice, *reflecterrs.Wrapper) {
+	encodeSliceErr := reflecterrs.New()
 
 	if sliceValue.Kind() != reflect.Slice {
 		encodeSliceErr.Add(errmsg.ExpectedButFound(reflect.Slice, sliceValue.Kind()))
@@ -183,7 +183,7 @@ func encodeSlice(sliceValue reflect.Value) (*generictype.GenericSlice, *reflecte
 	sliceLen := sliceValue.Len()
 	sliceCap := sliceValue.Cap()
 
-	resultSlice := make([]*generictype.Arbitrary, sliceLen, sliceCap)
+	resultSlice := make([]*reflecttype.Arbitrary, sliceLen, sliceCap)
 
 	for i := 0; i < sliceLen; i++ {
 		value := sliceValue.Index(i)
@@ -198,7 +198,7 @@ func encodeSlice(sliceValue reflect.Value) (*generictype.GenericSlice, *reflecte
 		resultSlice[i] = any
 	}
 
-	genericSlice := &generictype.GenericSlice{
+	genericSlice := &reflecttype.GenericSlice{
 		ResultSlice:    &resultSlice,
 		ReflectionType: sliceValue.Kind().String(),
 	}
@@ -206,13 +206,13 @@ func encodeSlice(sliceValue reflect.Value) (*generictype.GenericSlice, *reflecte
 	return genericSlice, encodeSliceErr
 }
 
-func encodeStruct(structValue reflect.Value) (*generictype.GenericStruct, *reflecterr.Wrapper) {
-	encodeStructErr := reflecterr.New()
+func encodeStruct(structValue reflect.Value) (*reflecttype.GenericStruct, *reflecterrs.Wrapper) {
+	encodeStructErr := reflecterrs.New()
 
 	structType := structValue.Type()
 	structNumFields := structType.NumField()
 
-	resultMap := make(map[string]*generictype.Arbitrary, structNumFields)
+	resultMap := make(map[string]*reflecttype.Arbitrary, structNumFields)
 
 	for i := 0; i < structNumFields; i++ {
 		value := structValue.Field(i)
@@ -229,7 +229,7 @@ func encodeStruct(structValue reflect.Value) (*generictype.GenericStruct, *refle
 		resultMap[fieldName] = encodedValue
 	}
 
-	genericStruct := &generictype.GenericStruct{
+	genericStruct := &reflecttype.GenericStruct{
 		ResultMap:      &resultMap,
 		ReflectionType: structType.Kind().String(),
 	}
@@ -238,7 +238,7 @@ func encodeStruct(structValue reflect.Value) (*generictype.GenericStruct, *refle
 }
 
 // Encode returns generic serialized data
-func Encode(anyObj interface{}) (*generictype.Arbitrary, *reflecterr.Wrapper) {
+func Encode(anyObj interface{}) (*reflecttype.Arbitrary, *reflecterrs.Wrapper) {
 	rv := reflect.ValueOf(anyObj)
 	encodedValue, errWrapper := encodeAny(rv)
 

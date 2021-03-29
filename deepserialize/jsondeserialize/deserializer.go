@@ -4,10 +4,11 @@ import (
 	"reflect"
 	"unsafe"
 
-	"gitlab.com/evatix-go/reflecthelper/generictype"
+	"gitlab.com/evatix-go/reflecthelper/internal/consts"
 	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
 	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/reflecterr"
+	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
+	"gitlab.com/evatix-go/reflecthelper/reflecttype"
 )
 
 // what is the basic idea?
@@ -76,8 +77,8 @@ func setUnexportedField(field reflect.Value, interfaceValue interface{}) error {
 }
 
 // map is stored as a slice of [{Key1, Value1}, {Key2, Value2}, ...]
-func decodeMap(jsonSlice *[]interface{}, userMap reflect.Value) *reflecterr.Wrapper {
-	errDecodeMap := reflecterr.New()
+func decodeMap(jsonSlice *[]interface{}, userMap reflect.Value) *reflecterrs.Wrapper {
+	errDecodeMap := reflecterrs.New()
 
 	if jsonSlice == nil || *jsonSlice == nil {
 		errDecodeMap.Add(defaulterr.GenericMapIsNil)
@@ -113,14 +114,14 @@ func decodeMap(jsonSlice *[]interface{}, userMap reflect.Value) *reflecterr.Wrap
 		}
 
 		// check if "Key" is present
-		key, isKeyPresent := keyValuePair[generictype.Key]
+		key, isKeyPresent := keyValuePair[consts.Key]
 
 		if !isKeyPresent {
 			continue
 		}
 
 		// check if "Value" is present
-		value, isValuePresent := keyValuePair[generictype.Value]
+		value, isValuePresent := keyValuePair[consts.Value]
 
 		if !isValuePresent {
 			continue
@@ -172,8 +173,8 @@ func decodeMap(jsonSlice *[]interface{}, userMap reflect.Value) *reflecterr.Wrap
 	return errDecodeMap
 }
 
-func decodeStruct(jsonMap map[string]interface{}, userStruct reflect.Value) *reflecterr.Wrapper {
-	errDecodeStruct := reflecterr.New()
+func decodeStruct(jsonMap map[string]interface{}, userStruct reflect.Value) *reflecterrs.Wrapper {
+	errDecodeStruct := reflecterrs.New()
 
 	if userStruct.Kind() != reflect.Struct {
 		errDecodeStruct.Add(errmsg.ExpectedButFound(reflect.Struct, userStruct.Kind()))
@@ -211,8 +212,8 @@ func decodeStruct(jsonMap map[string]interface{}, userStruct reflect.Value) *ref
 	return errDecodeStruct
 }
 
-func decodeSlice(jsonSlice *[]interface{}, userSlice reflect.Value) *reflecterr.Wrapper {
-	errDecodeSlice := reflecterr.New()
+func decodeSlice(jsonSlice *[]interface{}, userSlice reflect.Value) *reflecterrs.Wrapper {
+	errDecodeSlice := reflecterrs.New()
 
 	if jsonSlice == nil || *jsonSlice == nil {
 		errDecodeSlice.Add(defaulterr.GenericSliceIsNil)
@@ -258,14 +259,14 @@ func decodeSlice(jsonSlice *[]interface{}, userSlice reflect.Value) *reflecterr.
 //		Value:
 // 		ThisType:
 // }
-func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wrapper {
-	errDecodeAny := reflecterr.New()
+func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterrs.Wrapper {
+	errDecodeAny := reflecterrs.New()
 
-	thisTypeInterface, hasTypeInfo := jsonMap[generictype.ThisType]
+	thisTypeInterface, hasTypeInfo := jsonMap[consts.ThisType]
 
 	// no type information
 	if !hasTypeInfo {
-		errDecodeAny.Add(defaulterr.ErrNoTypeInfo)
+		errDecodeAny.Add(defaulterr.NoTypeInfo)
 
 		return errDecodeAny
 	}
@@ -274,32 +275,32 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 	thisTypeValue, isTypeNumber := thisTypeInterface.(float64)
 
 	if !isTypeNumber {
-		errDecodeAny.Add(defaulterr.ErrInvalidType)
+		errDecodeAny.Add(defaulterr.InvalidType)
 
 		return errDecodeAny
 	}
 
-	thisType := generictype.ToIdentifier(thisTypeValue)
+	thisType := reflecttype.ToIdentifier(thisTypeValue)
 
-	if !generictype.IsTypeValid(thisType) {
-		errDecodeAny.Add(defaulterr.ErrInvalidType)
+	if !reflecttype.IsTypeValid(thisType) {
+		errDecodeAny.Add(defaulterr.InvalidType)
 
 		return errDecodeAny
 	}
 
 	switch kind := rv.Kind(); kind {
 	case reflect.Slice:
-		if !generictype.IsSame(thisType, reflect.Slice) {
+		if !reflecttype.IsSame(thisType, reflect.Slice) {
 			errDecodeAny.Add(errmsg.ExpectedButFoundString(reflect.Slice.String(), thisType.String()))
 
 			return errDecodeAny
 		}
 
-		jsonSliceInterface, hasResultSlice := jsonMap[generictype.ResultSlice]
+		jsonSliceInterface, hasResultSlice := jsonMap[consts.ResultSlice]
 
 		// expected key "ResultSlice" in map
 		if !hasResultSlice {
-			errDecodeAny.Add(defaulterr.ErrNotAValidSlice)
+			errDecodeAny.Add(defaulterr.InvalidSlice)
 
 			return errDecodeAny
 		}
@@ -308,7 +309,7 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 
 		// slice is a slice of interface
 		if !isConvertibleToInterfaceSlice {
-			errDecodeAny.Add(defaulterr.ErrNotAValidSlice)
+			errDecodeAny.Add(defaulterr.InvalidSlice)
 
 			return errDecodeAny
 		}
@@ -318,16 +319,16 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 
 		return errDecodeAny
 	case reflect.Struct:
-		if !generictype.IsSame(thisType, reflect.Struct) {
+		if !reflecttype.IsSame(thisType, reflect.Struct) {
 			errDecodeAny.Add(errmsg.ExpectedButFoundString(reflect.Struct.String(), thisType.String()))
 
 			return errDecodeAny
 		}
 
-		jsonStructInterface, hasResultMap := jsonMap[generictype.ResultMap]
+		jsonStructInterface, hasResultMap := jsonMap[consts.ResultMap]
 
 		if !hasResultMap {
-			errDecodeAny.Add(defaulterr.ErrNotAValidStruct)
+			errDecodeAny.Add(defaulterr.InvalidStruct)
 
 			return errDecodeAny
 		}
@@ -335,7 +336,7 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 		jsonStruct, isConvertibleToMap := jsonStructInterface.(map[string]interface{})
 
 		if !isConvertibleToMap {
-			errDecodeAny.Add(defaulterr.ErrNotAValidStruct)
+			errDecodeAny.Add(defaulterr.InvalidStruct)
 
 			return errDecodeAny
 		}
@@ -345,16 +346,16 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 
 		return errDecodeAny
 	case reflect.Map:
-		if !generictype.IsSame(thisType, reflect.Map) {
+		if !reflecttype.IsSame(thisType, reflect.Map) {
 			errDecodeAny.Add(errmsg.ExpectedButFoundString(reflect.Map.String(), thisType.String()))
 
 			return errDecodeAny
 		}
 
-		jsonMapInterface, hasResultMapEntrySlice := jsonMap[generictype.ResultKeyValuePairSlice]
+		jsonMapInterface, hasResultMapEntrySlice := jsonMap[consts.ResultKeyValuePairSlice]
 
 		if !hasResultMapEntrySlice {
-			errDecodeAny.Add(defaulterr.ErrNotAValidMap)
+			errDecodeAny.Add(defaulterr.InvalidMap)
 
 			return errDecodeAny
 		}
@@ -362,7 +363,7 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 		jsonMap, isConvertibleToInterfaceSlice := jsonMapInterface.([]interface{})
 
 		if !isConvertibleToInterfaceSlice {
-			errDecodeAny.Add(defaulterr.ErrNotAValidMap)
+			errDecodeAny.Add(defaulterr.InvalidMap)
 
 			return errDecodeAny
 		}
@@ -391,11 +392,11 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 	case reflect.Array:
 	case reflect.Interface:
 	case reflect.Invalid:
-		errDecodeAny.Add(defaulterr.ErrInvalidType)
+		errDecodeAny.Add(defaulterr.InvalidType)
 
 		return errDecodeAny
 	default:
-		value, hasValue := jsonMap[generictype.Value]
+		value, hasValue := jsonMap[consts.Value]
 
 		if !hasValue {
 			errDecodeAny.Add(errmsg.ExpectedButFoundString("primitive", thisType.String()))
@@ -415,8 +416,8 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterr.Wra
 }
 
 // Decode decodes encoded value into realObj
-func Decode(actualObj, encodedValue interface{}) *reflecterr.Wrapper {
-	errDecode := reflecterr.New()
+func Decode(actualObj, encodedValue interface{}) *reflecterrs.Wrapper {
+	errDecode := reflecterrs.New()
 
 	actualReflectValue := reflect.ValueOf(actualObj)
 
@@ -433,7 +434,7 @@ func Decode(actualObj, encodedValue interface{}) *reflecterr.Wrapper {
 	encodedMap, isConvertibleToMap := encodedValue.(map[string]interface{})
 
 	if !isConvertibleToMap {
-		errDecode.Add(defaulterr.ErrNotAValidMap)
+		errDecode.Add(defaulterr.InvalidMap)
 
 		return errDecode
 	}

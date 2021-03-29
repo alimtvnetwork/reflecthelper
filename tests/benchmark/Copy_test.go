@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"gitlab.com/evatix-go/reflecthelper/copier"
+	"gitlab.com/evatix-go/reflecthelper/reflectcopier"
 )
 
 // sample benchmark
@@ -18,7 +18,7 @@ func BenchmarkCopyReflect(b *testing.B) {
 
 	for i := 0; i < b.N; i++ {
 		var d []int
-		copier.Copy(&d, s, 2)
+		reflectcopier.Copy(&d, s, 2)
 	}
 }
 

@@ -14,7 +14,7 @@ import (
 	"github.com/go-test/deep"
 
 	"gitlab.com/evatix-go/reflecthelper"
-	"gitlab.com/evatix-go/reflecthelper/copier"
+	"gitlab.com/evatix-go/reflecthelper/reflectcopier"
 	"gitlab.com/evatix-go/reflecthelper/deepserialize"
 	"gitlab.com/evatix-go/reflecthelper/errorwrapper"
 	"gitlab.com/evatix-go/reflecthelper/reflectcast"
@@ -112,12 +112,12 @@ func testSlice() {
 func testCopy() {
 	src1DSlice := []int{1, 2, 3}
 	var dest1DSlice []int
-	copier.Copy(&dest1DSlice, src1DSlice)
+	reflectcopier.Copy(&dest1DSlice, src1DSlice)
 	fmt.Println(src1DSlice, dest1DSlice)
 
 	src2DSlice := [][]int{{1, 2}, {3, 4}}
 	dest2DSlice := make([][]int, 0)
-	copier.Copy(&dest2DSlice, src2DSlice)
+	reflectcopier.Copy(&dest2DSlice, src2DSlice)
 	fmt.Println(src2DSlice, dest2DSlice)
 
 	type S struct {
@@ -128,7 +128,7 @@ func testCopy() {
 	helloWorld := "Hello World"
 	srcStruct := S{77, &helloWorld}
 	destStruct := S{}
-	copier.Copy(&destStruct, srcStruct)
+	reflectcopier.Copy(&destStruct, srcStruct)
 	fmt.Printf("src: %#v dest %#v\n", srcStruct, destStruct)
 	fmt.Printf("src: %#v dest %#v\n", *srcStruct.B, *destStruct.B)
 
@@ -143,7 +143,7 @@ func testCopy() {
 		{4, 'B', "World"},
 	}
 	var destStructSlice []P
-	copier.Copy(&destStructSlice, srcStructSlice)
+	reflectcopier.Copy(&destStructSlice, srcStructSlice)
 	fmt.Printf("src: %#v dest %#v\n", srcStructSlice, destStructSlice)
 }
 
@@ -171,7 +171,7 @@ func testCopyArray() {
 	s := [2]*int{&p, &q}
 	var d [2]*int
 
-	e := copier.Copy(&d, s)
+	e := reflectcopier.Copy(&d, s)
 
 	if e != nil {
 		log.Fatal(e)
@@ -192,7 +192,7 @@ func testLinkedList() {
 
 	var cpy Node
 
-	copier.Copy(&cpy, n)
+	reflectcopier.Copy(&cpy, n)
 
 	fmt.Println("Printing src: ")
 
@@ -366,7 +366,7 @@ func testMapStructAsKey() {
 
 	fmt.Println("e == val: ", reflect.DeepEqual(e, val))
 
-	// var uu generictype.GenericStruct
+	// var uu reflecttype.GenericStruct
 	// err = json.Unmarshal(bytes, &uu)
 
 	// var dd S

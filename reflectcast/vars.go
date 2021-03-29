@@ -1,12 +1,17 @@
 package reflectcast
 
-type errMessageType string
+import "reflect"
 
 var (
-	errFieldIsNotPresentIn  errMessageType = "field is not present in %q"
-	errFieldIsNotExportedIn errMessageType = "field is not exported in %q"
-	errFieldIsNilIn         errMessageType = "field is nil in %q"
-	errFieldTypeMismatch    errMessageType = "field is of type %q in %q but %q in %q"
-	errInvalidModel         errMessageType = "model is invalid"
-	errFieldIsEmpty         errMessageType = "field is empty"
+	Uint8sType   = reflect.ValueOf([]byte{}).Type()
+	BytesType    = Uint8sType
+	StringsType  = reflect.ValueOf([]string{}).Type()
+	StringType   = reflect.ValueOf("").Type()
+	IntegersType = reflect.ValueOf([]int{}).Type()
+	IntegerType  = reflect.ValueOf(0).Type()
+	BooleanType  = reflect.ValueOf(false).Type()
+	Int64sType   = reflect.ValueOf([]int64{}).Type()
+	Float64sType = reflect.ValueOf([]float64{}).Type()
+	BooleansType = reflect.ValueOf([]bool{}).Type()
+	AnyType      = reflect.ValueOf([]interface{}{}).Type()
 )

@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
+	"gitlab.com/evatix-go/reflecthelper/internal/fieldname"
 )
 
 // ToModel assigns each field in model struct with the corresponding fields from the actual struct
@@ -41,7 +42,9 @@ func ToModel(actualPtr, modelPtr interface{}) (*FieldsErrorMap, error) {
 	modelTypeString := modelType.String()
 	actualTypeString := actualType.String()
 
-	actualFieldsNameToStructField := make(map[string]*reflect.StructField, actualNumFields)
+	actualFieldsNameToStructField := make(
+		map[string]*reflect.StructField,
+		actualNumFields)
 
 	for i := 0; i < actualNumFields; i++ {
 		field := actualType.Field(i)
@@ -59,13 +62,13 @@ func ToModel(actualPtr, modelPtr interface{}) (*FieldsErrorMap, error) {
 		// contract violation:
 		// 		this field is unexported in Model
 		if modelFieldStruct.PkgPath != "" {
-			err := newCastError(errFieldIsNotExportedIn, modelTypeString)
+			err := errmsg.FieldIsNotExportedIn.Error(modelTypeString)
 			errMap.AddError(modelFieldName, err)
 
 			continue
 		}
 
-		actualFieldName, err := toUnexportedField(modelFieldName)
+		actualFieldName, err := fieldname.TranspileToPrivate(modelFieldName)
 
 		// field name is empty
 		if err != nil {
@@ -76,8 +79,8 @@ func ToModel(actualPtr, modelPtr interface{}) (*FieldsErrorMap, error) {
 
 		// this field is not found in actual struct but present in model struct
 		if !hasField {
-			err := newCastError(errFieldIsNotPresentIn, actualTypeString)
-			errMap.AddError(modelFieldName, err)
+			err2 := errmsg.FieldIsNotPresentIn.Error(actualTypeString)
+			errMap.AddError(modelFieldName, err2)
 
 			continue
 		}
@@ -85,25 +88,26 @@ func ToModel(actualPtr, modelPtr interface{}) (*FieldsErrorMap, error) {
 		actualField := actualValue.FieldByIndex(actualStructField.Index)
 
 		if !actualField.IsValid() {
-			err := newCastError(errFieldIsNotPresentIn, actualTypeString)
-			errMap.AddError(modelFieldName, err)
+			err2 := errmsg.FieldIsNotPresentIn.Error(actualTypeString)
+			errMap.AddError(modelFieldName, err2)
 
 			continue
 		}
 
 		if isNil(actualField) {
-			err := newCastError(errFieldIsNilIn, actualType.String())
-			errMap.AddError(modelFieldName, err)
+			err2 := errmsg.FieldIsNilIn.Error(actualType.String())
+			errMap.AddError(modelFieldName, err2)
 
 			continue
 		}
 
 		// type mismatch, but field names are same
 		if modelField.Type() != actualField.Type() {
-			err := newCastError(errFieldTypeMismatch,
+			err2 := errmsg.FieldTypeMismatch.Error(
 				actualField.Type().String(), actualTypeString,
 				modelField.Type().String(), modelTypeString)
-			errMap.AddError(modelFieldName, err)
+
+			errMap.AddError(modelFieldName, err2)
 
 			continue
 		}

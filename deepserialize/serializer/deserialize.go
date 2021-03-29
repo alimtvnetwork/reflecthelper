@@ -4,10 +4,10 @@ import (
 	"reflect"
 	"unsafe"
 
-	"gitlab.com/evatix-go/reflecthelper/generictype"
 	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
 	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/reflecterr"
+	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
+	"gitlab.com/evatix-go/reflecthelper/reflecttype"
 )
 
 func setUnexportedField(field reflect.Value, interfaceValue interface{}) error {
@@ -33,8 +33,8 @@ func setUnexportedField(field reflect.Value, interfaceValue interface{}) error {
 	return nil
 }
 
-func decodeMap(genericMap *generictype.GenericMap, rv reflect.Value) *reflecterr.Wrapper {
-	errDecodeMap := reflecterr.New()
+func decodeMap(genericMap *reflecttype.GenericMap, rv reflect.Value) *reflecterrs.Wrapper {
+	errDecodeMap := reflecterrs.New()
 
 	if genericMap == nil ||
 		genericMap.ResultKeyValuePairSlice == nil ||
@@ -90,8 +90,8 @@ func decodeMap(genericMap *generictype.GenericMap, rv reflect.Value) *reflecterr
 	return errDecodeMap
 }
 
-func decodeStruct(genericStruct *generictype.GenericStruct, rv reflect.Value) *reflecterr.Wrapper {
-	errDecodeStruct := reflecterr.New()
+func decodeStruct(genericStruct *reflecttype.GenericStruct, rv reflect.Value) *reflecterrs.Wrapper {
+	errDecodeStruct := reflecterrs.New()
 
 	if genericStruct == nil ||
 		genericStruct.ResultMap == nil ||
@@ -123,8 +123,8 @@ func decodeStruct(genericStruct *generictype.GenericStruct, rv reflect.Value) *r
 	return errDecodeStruct
 }
 
-func decodeSlice(genericSlice *generictype.GenericSlice, rv reflect.Value) *reflecterr.Wrapper {
-	errDecodeSlice := reflecterr.New()
+func decodeSlice(genericSlice *reflecttype.GenericSlice, rv reflect.Value) *reflecterrs.Wrapper {
+	errDecodeSlice := reflecterrs.New()
 
 	if genericSlice == nil ||
 		genericSlice.ResultSlice == nil ||
@@ -163,8 +163,8 @@ func decodeSlice(genericSlice *generictype.GenericSlice, rv reflect.Value) *refl
 // - *GenericSlice
 // - *Map
 // - *GenericPrimitive
-func decodeAny(any *generictype.Arbitrary, rv reflect.Value) *reflecterr.Wrapper {
-	errDecodeAny := reflecterr.New()
+func decodeAny(any *reflecttype.Arbitrary, rv reflect.Value) *reflecterrs.Wrapper {
+	errDecodeAny := reflecterrs.New()
 
 	switch kind := rv.Kind(); kind {
 	case reflect.Slice:
@@ -247,7 +247,7 @@ func decodeAny(any *generictype.Arbitrary, rv reflect.Value) *reflecterr.Wrapper
 	case reflect.Array:
 	case reflect.Interface:
 	case reflect.Invalid:
-		errDecodeAny.Add(defaulterr.ErrDecodeInvalidType)
+		errDecodeAny.Add(defaulterr.DecodeInvalidType)
 	default:
 		genericPrimitive, err := any.Primitive()
 
@@ -277,8 +277,8 @@ func decodeAny(any *generictype.Arbitrary, rv reflect.Value) *reflecterr.Wrapper
 }
 
 // Decode decodes encoded value into real object
-func Decode(actualObj, encodedValue interface{}) *reflecterr.Wrapper {
-	errDecode := reflecterr.New()
+func Decode(actualObj, encodedValue interface{}) *reflecterrs.Wrapper {
+	errDecode := reflecterrs.New()
 
 	actualReflectValue := reflect.ValueOf(actualObj)
 
@@ -292,7 +292,7 @@ func Decode(actualObj, encodedValue interface{}) *reflecterr.Wrapper {
 		actualReflectValue = actualReflectValue.Elem()
 	}
 
-	genericType, isConvertibleToGenericType := encodedValue.(*generictype.Arbitrary)
+	genericType, isConvertibleToGenericType := encodedValue.(*reflecttype.Arbitrary)
 
 	if !isConvertibleToGenericType {
 		errDecode.Add(defaulterr.ExpectedPtrToGenericType)

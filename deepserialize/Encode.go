@@ -2,8 +2,8 @@ package deepserialize
 
 import (
 	"gitlab.com/evatix-go/reflecthelper/deepserialize/serializer"
-	"gitlab.com/evatix-go/reflecthelper/generictype"
-	"gitlab.com/evatix-go/reflecthelper/reflecterr"
+	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
+	"gitlab.com/evatix-go/reflecthelper/reflecttype"
 )
 
 // Encode encodes anything to generic type
@@ -20,6 +20,6 @@ import (
 //	n.Next = &n  // <- pointing to itself
 //
 // TODO: For long linked list it may cause stack overflow.
-func Encode(anyObj interface{}) (*generictype.Arbitrary, *reflecterr.Wrapper) {
+func Encode(anyObj interface{}) (*reflecttype.Arbitrary, *reflecterrs.Wrapper) {
 	return serializer.Encode(anyObj)
 }
