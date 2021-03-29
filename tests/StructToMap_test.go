@@ -5,7 +5,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"gitlab.com/evatix-go/reflecthelper"
+	"gitlab.com/evatix-go/reflecthelper/reflectfields"
 )
 
 type args struct {
@@ -39,7 +39,7 @@ func TestStructToMap(t *testing.T) {
 	for _, testCase := range structToMapTestCases {
 		Convey(testCase.name, t, func() {
 			// act
-			actual, err := reflecthelper.StructToMap(testCase.args.structObj)
+			actual, err := reflectfields.GetPublicValuesToMap(testCase.args.structObj)
 
 			// assert
 			if testCase.wantErr {

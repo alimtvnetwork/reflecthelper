@@ -4,17 +4,17 @@ import (
 	"encoding/json"
 
 	"gitlab.com/evatix-go/reflecthelper/deepserialize/jsondeserialize"
-	"gitlab.com/evatix-go/reflecthelper/reflecterr"
+	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
 )
 
 // DecodeJSON decodes raw data to object
 //
 // The raw data must be the marshalled JSON version of generic types
-func DecodeJSON(data []byte, actualObj interface{}) *reflecterr.Wrapper {
+func DecodeJSON(data []byte, actualObj interface{}) *reflecterrs.Wrapper {
 	var any interface{}
 	err := json.Unmarshal(data, &any)
 
-	errDecodeJSON := reflecterr.New()
+	errDecodeJSON := reflecterrs.New()
 	if err != nil {
 		errDecodeJSON.Add(err)
 

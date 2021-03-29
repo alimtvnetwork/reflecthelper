@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+
 	"gitlab.com/evatix-go/reflecthelper/reflectcast"
 )
 
