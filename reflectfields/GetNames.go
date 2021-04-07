@@ -13,5 +13,5 @@ import (
 func GetNames(input interface{}) (*reflectfield.SimpleHashset, error) {
 	structValue := reflect.ValueOf(input)
 
-	return GetNamesUsingReflectVal(&structValue)
+	return GetNamesUsingReflectVal(structValue)
 }

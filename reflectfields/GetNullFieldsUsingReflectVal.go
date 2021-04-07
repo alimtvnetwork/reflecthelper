@@ -11,13 +11,13 @@ import (
 //
 // Includes both public privates.
 func GetNullFieldsUsingReflectVal(
-	reflectVal *reflect.Value,
+	reflectVal reflect.Value,
 	level int,
 ) *reflectfield.SimpleHashset {
 	structType := reflectVal.Type()
 	structValueKind := reflectVal.Kind()
 	hasLevel := level > consts.Invalid
-	structValue := *reflectVal
+	structValue := reflectVal
 
 	// reducing ****ToValue to ToValue
 	for structValueKind == reflect.Ptr || structValueKind == reflect.Interface {

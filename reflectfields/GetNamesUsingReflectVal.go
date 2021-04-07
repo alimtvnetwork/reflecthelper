@@ -11,8 +11,8 @@ import (
 //
 // input can be ptr, interface and will be
 // reduced to struct and returns the hashset of field names for it
-func GetNamesUsingReflectVal(rv *reflect.Value) (*reflectfield.SimpleHashset, error) {
-	structValue := *rv
+func GetNamesUsingReflectVal(rv reflect.Value) (*reflectfield.SimpleHashset, error) {
+	structValue := rv
 	structValueKind := structValue.Kind()
 
 	for structValueKind == reflect.Ptr || structValueKind == reflect.Interface {

@@ -1,5 +1,80 @@
 package main
 
+import (
+	"github.com/davecgh/go-spew/spew"
+
+	"gitlab.com/evatix-go/reflecthelper"
+	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+)
+
+func main() {
+	// a := 9
+	// b := 0
+	//
+	// reflecthelper.Get(a, &b)
+	//
+	// fmt.Println(a, b)
+	//
+	// fmt.Println(isreflect.Primitive(reflect.Struct))
+
+	// TestFieldMap()
+	TestWithDifferentFieldType()
+}
+
+func TestWithDifferentFieldType() {
+	type A struct {
+		i int
+	}
+
+	type C struct {
+		i string
+	}
+
+	a := A{65}
+	c := C{}
+
+	spew.Dump(c)
+
+	reflecthelper.Get(a, &c)
+
+	spew.Dump(c)
+}
+
+func TestFieldMap() {
+	type T struct {
+		a int `json:"blah",xml:"more_blah"`
+		b string
+		k *int
+		c struct {
+			p []int
+			q *int
+		}
+	}
+
+	t := T{
+		a: 12,
+		b: "Hello",
+		k: nil,
+		c: struct {
+			p []int
+			q *int
+		}{
+			p: []int{1, 2, 3},
+			q: new(int),
+		},
+	}
+
+	f := reflectfield.NewFieldsMap(&t, 1)
+
+	aw := f.GetWrapper("a")
+
+	spew.Dump(aw)
+
+	// spew.Dump((*f.Wrappers)[:2])
+
+	// spew.Dump(f)
+}
+
 /*
 
 import (

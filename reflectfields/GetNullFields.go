@@ -13,5 +13,5 @@ func GetNullFields(
 ) *reflectfield.SimpleHashset {
 	rv := reflect.ValueOf(any)
 
-	return GetNullFieldsUsingReflectVal(&rv, level)
+	return GetNullFieldsUsingReflectVal(rv, level)
 }
