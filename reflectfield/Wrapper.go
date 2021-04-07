@@ -8,11 +8,13 @@ import (
 	"gitlab.com/evatix-go/reflecthelper/internal/consts"
 	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
 	"gitlab.com/evatix-go/reflecthelper/internal/fieldname"
+	"gitlab.com/evatix-go/reflecthelper/isreflect"
+	"gitlab.com/evatix-go/reflecthelper/reflecttype"
 )
 
 type Wrapper struct {
 	FieldType   *reflect.StructField
-	Value       *reflect.Value
+	Value       reflect.Value
 	Tag         reflect.StructTag
 	Type        reflect.Type
 	Name        string
@@ -28,7 +30,7 @@ type Wrapper struct {
 
 func NewWrapper(
 	fieldType *reflect.StructField,
-	value *reflect.Value,
+	value reflect.Value,
 	index int,
 ) *Wrapper {
 	k := value.Kind()
@@ -69,7 +71,7 @@ func (receiver *Wrapper) ValInterface() interface{} {
 }
 
 func (receiver *Wrapper) IsNil() bool {
-	return receiver.Value.IsNil()
+	return isreflect.Null(receiver.Value)
 }
 
 func (receiver *Wrapper) IsValid() bool {
@@ -153,8 +155,8 @@ func (receiver *Wrapper) SafeValFloat64(defaultVal float64) float64 {
 	return receiver.Value.Float()
 }
 
-func (receiver *Wrapper) PointerReduceToValue() (*reflect.Value, error) {
-	structValue := *receiver.Value
+func (receiver *Wrapper) PointerReduceToValue() (reflect.Value, error) {
+	structValue := receiver.Value
 	structValueKind := receiver.Kind
 
 	for structValueKind == reflect.Ptr || structValueKind == reflect.Interface {
@@ -164,18 +166,18 @@ func (receiver *Wrapper) PointerReduceToValue() (*reflect.Value, error) {
 	}
 
 	if structValueKind == reflect.Invalid {
-		return nil, defaulterr.InvalidTypeCannotReduce
+		return reflecttype.InvalidValue, defaulterr.InvalidTypeCannotReduce
 	}
 
-	return &structValue, nil
+	return structValue, nil
 }
 
-func (receiver *Wrapper) PointerReduceToValueUsingMax(maxTries int) (*reflect.Value, error) {
+func (receiver *Wrapper) PointerReduceToValueUsingMax(maxTries int) (reflect.Value, error) {
 	if maxTries == -1 {
 		return receiver.PointerReduceToValue()
 	}
 
-	structValue := *receiver.Value
+	structValue := receiver.Value
 	structValueKind := receiver.Kind
 
 	for structValueKind == reflect.Ptr || structValueKind == reflect.Interface {
@@ -191,10 +193,10 @@ func (receiver *Wrapper) PointerReduceToValueUsingMax(maxTries int) (*reflect.Va
 	}
 
 	if structValueKind == reflect.Invalid {
-		return nil, defaulterr.InvalidTypeCannotReduce
+		return reflecttype.InvalidValue, defaulterr.InvalidTypeCannotReduce
 	}
 
-	return &structValue, nil
+	return structValue, nil
 }
 
 // Extremely slow, works for both private and public

@@ -2,8 +2,6 @@ package reflecttype
 
 import (
 	"reflect"
-
-	"gitlab.com/evatix-go/reflecthelper/isreflect"
 )
 
 func IsSame(thisTypeJSON Identifier, kind reflect.Kind) bool {
@@ -15,7 +13,7 @@ func IsSame(thisTypeJSON Identifier, kind reflect.Kind) bool {
 	case SliceType:
 		return kind == reflect.Slice
 	case PrimitiveType:
-		return isreflect.Primitive(kind)
+		return isPrimitive(kind)
 	default:
 		return false
 	}

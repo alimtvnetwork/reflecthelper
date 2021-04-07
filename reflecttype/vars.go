@@ -15,6 +15,9 @@ var (
 	BooleansType = reflect.ValueOf([]bool{}).Type()
 	AnyType      = reflect.ValueOf([]interface{}{}).Type()
 
+	// Invalid reflect value; user should not call any method on this
+	InvalidValue = reflect.ValueOf(nil)
+
 	genericTypeIdentifierStrings = []string{
 		"dummyStart",
 		"MapType",

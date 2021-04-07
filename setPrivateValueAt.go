@@ -8,20 +8,24 @@ import (
 // It is a hack to set private field values, it should work for public fields as well.
 //
 // However, we should not use it for private field, as it is slow process.
-func setPrivateValueAt(field, value reflect.Value) {
-	fieldType := field.Type()
-	valueType := value.Type()
+func setPrivateValueAt(to, from reflect.Value) {
+	if to.Kind() != from.Kind() {
+		return
+	}
 
-	if valueType != fieldType {
-		// value type is not convertible, abort
-		if !valueType.ConvertibleTo(fieldType) {
+	toType := to.Type()
+	fromType := from.Type()
+
+	if fromType != toType {
+		// from type is not convertible, abort
+		if !fromType.ConvertibleTo(toType) {
 			return
 		}
 
-		value = value.Convert(fieldType)
+		from = from.Convert(toType)
 	}
 
-	reflect.NewAt(fieldType, unsafe.Pointer(field.UnsafeAddr())).
+	reflect.NewAt(toType, unsafe.Pointer(to.UnsafeAddr())).
 		Elem().
-		Set(value)
+		Set(from)
 }

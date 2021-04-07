@@ -36,30 +36,30 @@ import (
 //		var m2 map[string]*int
 // 	```
 //  It won't work here. Here any of m1 or m2 can be src or userValue
-func getHelperRecursive(userValue, src reflect.Value) {
-	if !userValue.IsValid() || !src.IsValid() {
+func getHelperRecursive(to, from reflect.Value) {
+	if !to.IsValid() || !from.IsValid() {
 		return
 	}
 
-	if src.Kind() == reflect.Ptr {
-		getHelperRecursive(userValue, src.Elem())
+	if from.Kind() == reflect.Ptr {
+		getHelperRecursive(to, from.Elem())
 
 		return
 	}
 
-	switch userValue.Kind() {
+	switch to.Kind() {
 	case reflect.Ptr:
-		isSrcPtr := src.Kind() == reflect.Ptr
-		// Case 1: src is also ptr of same type, assign pointer
-		if isSrcPtr && userValue.Type() == src.Type() {
-			if src.IsNil() {
+		isSrcPtr := from.Kind() == reflect.Ptr
+		// Case 1: from is also ptr of same type, assign pointer
+		if isSrcPtr && to.Type() == from.Type() {
+			if from.IsNil() {
 				return
 			}
 
 			// assign pointer; no value copy
-			readableSrc := reflect.NewAt(src.Type(),
-				unsafe.Pointer(src.UnsafeAddr())).Elem()
-			reflect.NewAt(userValue.Type(), unsafe.Pointer(userValue.UnsafeAddr())).
+			readableSrc := reflect.NewAt(from.Type(),
+				unsafe.Pointer(from.UnsafeAddr())).Elem()
+			reflect.NewAt(to.Type(), unsafe.Pointer(to.UnsafeAddr())).
 				Elem().
 				Set(readableSrc)
 
@@ -67,50 +67,50 @@ func getHelperRecursive(userValue, src reflect.Value) {
 		}
 
 		// allocate memory for the new data
-		userValueType := userValue.Type()
+		userValueType := to.Type()
 		underlyingType := userValueType.Elem()
 		newElement := reflect.New(underlyingType)
-		reflect.NewAt(userValueType, unsafe.Pointer(userValue.UnsafeAddr())).
+		reflect.NewAt(userValueType, unsafe.Pointer(to.UnsafeAddr())).
 			Elem().
 			Set(newElement)
 
 		if isSrcPtr {
-			getHelperRecursive(userValue.Elem(), src.Elem())
+			getHelperRecursive(to.Elem(), from.Elem())
 
 			return
 		}
 
-		// src is not pointer, try assigning value
-		getHelperRecursive(userValue.Elem(), src)
+		// from is not pointer, try assigning value
+		getHelperRecursive(to.Elem(), from)
 
 	case reflect.Interface:
-		if src.Kind() == reflect.Interface {
-			getHelperRecursive(userValue, src.Elem())
+		if from.Kind() == reflect.Interface {
+			getHelperRecursive(to, from.Elem())
 
 			return
 		}
 
-		// create whatever the src is, because userValue is interface and
+		// create whatever the from is, because to is interface and
 		// it can hold any value.
-		newValueCreatedAsSrcType := reflect.New(src.Type()).Elem()
+		newValueCreatedAsSrcType := reflect.New(from.Type()).Elem()
 
 		// assign to newly created value
-		getHelperRecursive(newValueCreatedAsSrcType, src)
+		getHelperRecursive(newValueCreatedAsSrcType, from)
 
-		// now assign the newly created value to userValue
-		setPrivateValueAt(userValue, newValueCreatedAsSrcType)
+		// now assign the newly created value to to
+		setPrivateValueAt(to, newValueCreatedAsSrcType)
 
-	case reflect.Struct: // userValue is struct
-		if src.Kind() == reflect.Ptr {
-			getHelperRecursive(userValue, src.Elem())
+	case reflect.Struct: // to is struct
+		if from.Kind() == reflect.Ptr {
+			getHelperRecursive(to, from.Elem())
 		}
 
-		userValueType := userValue.Type()
-		srcType := src.Type()
+		userValueType := to.Type()
+		srcType := from.Type()
 		userNumFields := userValueType.NumField()
 
 		for i := 0; i < userNumFields; i++ {
-			userStructField := userValue.Field(i)
+			userStructField := to.Field(i)
 			userFieldTypeStruct := userValueType.Field(i)
 			userStructFieldName := userFieldTypeStruct.Name
 
@@ -120,48 +120,48 @@ func getHelperRecursive(userValue, src reflect.Value) {
 				continue
 			}
 
-			srcField := src.FieldByIndex(srcFieldStruct.Index)
+			srcField := from.FieldByIndex(srcFieldStruct.Index)
 
 			getHelperRecursive(userStructField, srcField)
 		}
 
 	case reflect.Slice:
-		if src.IsNil() {
+		if from.IsNil() {
 			return
 		}
 
-		// expecting src as slice
-		if src.Kind() != reflect.Slice {
+		// expecting from as slice
+		if from.Kind() != reflect.Slice {
 			return
 		}
 
-		sliceLen := src.Len()
-		sliceCap := src.Cap()
-		newSlice := reflect.MakeSlice(src.Type(), sliceLen, sliceCap)
-		reflect.NewAt(userValue.Type(), unsafe.Pointer(userValue.UnsafeAddr())).
+		sliceLen := from.Len()
+		sliceCap := from.Cap()
+		newSlice := reflect.MakeSlice(from.Type(), sliceLen, sliceCap)
+		reflect.NewAt(to.Type(), unsafe.Pointer(to.UnsafeAddr())).
 			Elem().
 			Set(newSlice)
 
 		for i := 0; i < sliceLen; i++ {
-			getHelperRecursive(userValue.Index(i), src.Index(i))
+			getHelperRecursive(to.Index(i), from.Index(i))
 		}
 
 	case reflect.Array:
-		arrayLen := src.Len()
+		arrayLen := from.Len()
 
 		// create new array ptr
-		newArrayPtr := reflect.New(src.Type())
+		newArrayPtr := reflect.New(from.Type())
 		newArray := newArrayPtr.Elem()
-		setPrivateValueAt(userValue, newArray)
+		setPrivateValueAt(to, newArray)
 
 		for i := 0; i < arrayLen; i++ {
-			getHelperRecursive(userValue.Index(i), src.Index(i))
+			getHelperRecursive(to.Index(i), from.Index(i))
 		}
 
 	default:
-		readableSrc := reflect.NewAt(src.Type(),
-			unsafe.Pointer(src.UnsafeAddr())).Elem()
+		readableSrc := reflect.NewAt(from.Type(),
+			unsafe.Pointer(from.UnsafeAddr())).Elem()
 
-		setPrivateValueAt(userValue, readableSrc)
+		setPrivateValueAt(to, readableSrc)
 	}
 }

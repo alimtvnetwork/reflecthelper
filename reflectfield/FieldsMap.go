@@ -7,13 +7,28 @@ import (
 
 	"gitlab.com/evatix-go/reflecthelper/internal/consts"
 	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
+	"gitlab.com/evatix-go/reflecthelper/isreflect"
 	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
 	"gitlab.com/evatix-go/reflecthelper/reflectkind"
 )
 
-// TranspiledPublicNames represents transpiled public names, for private field also the TranspiledPublicNames will be available here.
+// TranspiledPublicNames represents transpiled public names,
+// for private field also the TranspiledPublicNames will be available here.
 //
-// TranspiledPrivateNames represents transpiled private names, for public field also the TranspiledPrivateNames will be available here.
+// TranspiledPrivateNames represents transpiled private names,
+// for public field also the TranspiledPrivateNames will be available here.
+//
+// Warning:
+// Field names will be overwritten if they only differ by the first char
+//  Example:
+//  type S struct {
+//      a int
+//      A string
+//      Foo byte
+//      foo string
+//  }
+//  TranspiledPrivateNames will only contain "a", "foo"
+//  TranspiledPublicNames will only contain "A", "Foo"
 type FieldsMap struct {
 	WrappersMap            *map[string]*Wrapper
 	FieldsMap              *map[string]*reflect.StructField
@@ -24,7 +39,7 @@ type FieldsMap struct {
 	TranspiledPublicNames  *map[string]int
 	TranspiledPrivateNames *map[string]int
 	Length                 int
-	StructValue            *reflect.Value
+	StructValue            reflect.Value
 	Type                   reflect.Type
 	IsValid                bool
 	IsNil                  bool
@@ -37,10 +52,9 @@ type FieldsMap struct {
 
 // level -1 : represent unlimited loops to get `*****ToValue` to `ToValue`
 func NewFieldsMapUsingReflectVal(structValue reflect.Value, level int) *FieldsMap {
-	structType := structValue.Type()
 	structValueKind := structValue.Kind()
 	hasLevel := level > consts.Invalid
-	isNil := structValue.IsNil()
+	isNil := isreflect.Null(structValue)
 	isPtr := structValueKind == reflect.Ptr
 	isInterface := structValueKind == reflect.Interface
 
@@ -57,6 +71,10 @@ func NewFieldsMapUsingReflectVal(structValue reflect.Value, level int) *FieldsMa
 	}
 
 	kindEnhance := reflectkind.Enhance(structValueKind)
+	// getting structType later (after reduction), because if value if ptr
+	// then structType will be of type `*T` where `T` is struct type
+	// and later `structType.NumField()` call will fail
+	structType := structValue.Type()
 
 	if !structValue.IsValid() || structValueKind != reflect.Struct {
 		// invalid
@@ -111,7 +129,7 @@ func NewFieldsMapUsingReflectVal(structValue reflect.Value, level int) *FieldsMa
 		fieldValue := structValue.Field(index)
 		wrapper := NewWrapper(
 			&fieldType,
-			&fieldValue,
+			fieldValue,
 			index)
 
 		name := wrapper.Name
@@ -136,8 +154,9 @@ func NewFieldsMapUsingReflectVal(structValue reflect.Value, level int) *FieldsMa
 		privateNames[privateName] = index
 		fieldsMap[name] = wrapper.FieldType
 		fieldNamesMap[name] = index
+		wrappersMap[name] = wrapper
 
-		if wrapper.Value.IsNil() {
+		if isreflect.Null(wrapper.Value) {
 			hasAnyNils = true
 		}
 	}
@@ -152,7 +171,7 @@ func NewFieldsMapUsingReflectVal(structValue reflect.Value, level int) *FieldsMa
 		TranspiledPublicNames:  &publicNames,
 		TranspiledPrivateNames: &privateNames,
 		Length:                 structNumFields,
-		StructValue:            &structValue,
+		StructValue:            structValue,
 		Type:                   structType,
 		IsValid:                true,
 		IsNil:                  isNil,
