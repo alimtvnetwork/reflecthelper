@@ -1,6 +1,8 @@
 package main
 
 import (
+	"fmt"
+
 	"github.com/davecgh/go-spew/spew"
 
 	"gitlab.com/evatix-go/reflecthelper"
@@ -18,7 +20,11 @@ func main() {
 	// fmt.Println(isreflect.Primitive(reflect.Struct))
 
 	// TestFieldMap()
-	TestWithDifferentFieldType()
+	// TestWithDifferentFieldType()
+	// TestSameNameDifferentType()
+	// TestNewGetter()
+	// TestNewGetterArray()
+	TestNewGetterTypeConvertible()
 }
 
 func TestWithDifferentFieldType() {
@@ -33,11 +39,10 @@ func TestWithDifferentFieldType() {
 	a := A{65}
 	c := C{}
 
-	spew.Dump(c)
+	reflecthelper.Get(nil, a, &c)
 
-	reflecthelper.Get(a, &c)
-
-	spew.Dump(c)
+	fmt.Printf("%#v\n", a)
+	fmt.Printf("%#v\n", c)
 }
 
 func TestFieldMap() {
@@ -793,3 +798,90 @@ func testGet() {
 	testGetMap()
 }
 */
+func TestSameNameDifferentType() {
+	type T1 struct {
+		a []int
+		b string
+	}
+
+	type T2 struct {
+		a string
+		b []int
+	}
+
+	original := T1{
+		a: []int{1, 2, 3, 4},
+		b: "Hello World",
+	}
+
+	var cpy T2
+
+	err := reflecthelper.Get(nil, original, &cpy)
+
+	fmt.Println(err)
+}
+
+func TestNewGetter() {
+	type T1 struct {
+		a []int
+		b string
+	}
+
+	type T2 struct {
+		a string
+		b []int
+	}
+
+	original := T1{
+		a: []int{1, 2, 3, 4},
+		b: "Hello World",
+	}
+
+	var cpy T2
+
+	reflecthelper.Get(nil, original, &cpy)
+}
+
+func TestNewGetterArray() {
+	type T1 struct {
+		a [2]int
+	}
+
+	type T2 struct {
+		a [3]int
+	}
+
+	original := T1{
+		a: [...]int{1, 2},
+	}
+
+	var cpy T2
+
+	// reflecthelper.Get(original, &cpy)
+
+	reflecthelper.Get(nil, original, &cpy)
+	fmt.Printf("%#v\n", original)
+	fmt.Printf("%#v\n", cpy)
+}
+
+func TestNewGetterTypeConvertible() {
+	type T1 struct {
+		a int
+	}
+
+	type T2 struct {
+		a uint8
+	}
+
+	original := T1{
+		a: 255,
+	}
+
+	var cpy T2
+
+	// reflecthelper.Get(original, &cpy)
+
+	reflecthelper.Get(nil, original, &cpy)
+	fmt.Printf("%#v\n", original)
+	fmt.Printf("%#v\n", cpy)
+}

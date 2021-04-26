@@ -15,7 +15,7 @@ func Test_Get_Int(t *testing.T) {
 	var to int
 
 	// act
-	err := reflecthelper.Get(&from, &to)
+	err := reflecthelper.Get(nil, &from, &to)
 
 	Convey("Get int", t, func() {
 		Convey("Error is nil", func() {
@@ -66,7 +66,7 @@ func TestGet_SameStruct(t *testing.T) {
 
 	var cpy T
 
-	err := reflecthelper.Get(original, &cpy)
+	err := reflecthelper.Get(nil, original, &cpy)
 
 	Convey("Get from same struct", t, func() {
 		Convey("Err should be nil", func() {
@@ -74,6 +74,152 @@ func TestGet_SameStruct(t *testing.T) {
 		})
 		Convey("Objects should be equal", func() {
 			So(cpy, ShouldResemble, original)
+		})
+	})
+}
+
+func Test_Get_SameStructFieldName(t *testing.T) {
+	type T1 struct {
+		a string
+		b []int
+	}
+
+	type T2 struct {
+		a string
+		b []int
+	}
+
+	original := T1{
+		a: "Hello World",
+		b: []int{1, 2, 3, 4},
+	}
+
+	var cpy T2
+
+	err := reflecthelper.Get(nil, original, &cpy)
+
+	Convey("Get from different struct, but same name and field", t, func() {
+		Convey("Err should be nil", func() {
+			So(err, ShouldBeNil)
+		})
+		Convey("Fields should be equal", func() {
+			So(cpy.a, ShouldEqual, original.a)
+			So(cpy.b, ShouldResemble, original.b)
+		})
+	})
+}
+
+func Test_Get_SameStructFieldNameButDifferentType(t *testing.T) {
+	type T1 struct {
+		a []int
+		b string
+	}
+
+	type T2 struct {
+		a string
+		b []int
+	}
+
+	original := T1{
+		a: []int{1, 2, 3, 4},
+		b: "Hello World",
+	}
+
+	var cpy T2
+
+	err := reflecthelper.Get(nil, original, &cpy)
+
+	Convey("Get from different struct, but same name filed but different type", t, func() {
+		Convey("Err should be nil", func() {
+			So(err, ShouldBeNil)
+		})
+		Convey("Fields should be equal", func() {
+			So(cpy.a, ShouldEqual, "")
+			So(cpy.b, ShouldEqual, nil)
+		})
+	})
+}
+
+func Test_Get_PointerInStruct(t *testing.T) {
+	type T1 struct {
+		a *string
+	}
+
+	type T2 struct {
+		a *string
+	}
+
+	hello := "Hello"
+	original := T1{
+		a: &hello,
+	}
+
+	var cpy T2
+
+	err := reflecthelper.Get(nil, original, &cpy)
+
+	Convey("Get from different struct, but same name and field", t, func() {
+		Convey("Err should be nil", func() {
+			So(err, ShouldBeNil)
+		})
+		Convey("Fields should be equal", func() {
+			So(cpy.a, ShouldEqual, original.a)
+			So(cpy.a, ShouldResemble, original.a)
+		})
+	})
+}
+
+func Test_Get_FieldTypeMismatchPanic(t *testing.T) {
+	type T1 struct {
+		a string
+	}
+
+	type T2 struct {
+		a int
+	}
+
+	original := T1{
+		a: "Hello world",
+	}
+
+	var cpy T2
+
+	opt := reflecthelper.NewReflectGetOptions(false, true)
+
+	Convey("Get from different struct, but same name but different field type", t, func() {
+		Convey("Panic option set, should panic", func() {
+			So(
+				func() {
+					_ = reflecthelper.Get(opt, original, &cpy)
+				},
+				ShouldPanicWith,
+				"can not convert from string to int",
+			)
+		})
+	})
+}
+
+func Test_Get_FieldTypeMismatchErr(t *testing.T) {
+	type T1 struct {
+		a string
+	}
+
+	type T2 struct {
+		a int
+	}
+
+	original := T1{
+		a: "Hello world",
+	}
+
+	var cpy T2
+
+	err := reflecthelper.GetSafe(original, &cpy)
+
+	Convey("Get from different struct, but same name but different field type", t, func() {
+		Convey("Should return error", func() {
+			So(err, ShouldNotBeNil)
+			So(err, ShouldBeError, "can not convert from string to int")
 		})
 	})
 }
