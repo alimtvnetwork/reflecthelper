@@ -4,6 +4,8 @@ import (
 	"reflect"
 )
 
+// ReduceToValue
+//
 // input can be ptr, interface or struct => struct.
 //
 // Best input to be struct. Returns struct, if it was not struct then returns error

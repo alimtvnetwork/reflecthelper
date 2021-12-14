@@ -1,4 +1,4 @@
-package reflectcast_test
+package reflectcasttests
 
 import (
 	"testing"
@@ -7,26 +7,6 @@ import (
 
 	"gitlab.com/evatix-go/reflecthelper/reflectcast"
 )
-
-type u1 struct {
-	i int
-	s string
-}
-
-type E1 struct {
-	I int
-	S string
-}
-
-type u2 struct {
-	ip  *int
-	arr [3]int
-}
-
-type E2 struct {
-	Ip  *int
-	Arr [3]int
-}
 
 func getActualStruct(i int) interface{} {
 	switch i {

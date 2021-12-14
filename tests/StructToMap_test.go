@@ -15,8 +15,8 @@ type args struct {
 type structToMapTestCaseWrapper struct {
 	name     string
 	args     args
-	expected *map[string]interface{}
-	wantErr  bool
+	expected map[string]interface{}
+	hasError bool
 }
 
 var structToMapTestCases = []structToMapTestCaseWrapper{
@@ -28,21 +28,21 @@ var structToMapTestCases = []structToMapTestCaseWrapper{
 				S string
 			}{},
 		},
-		expected: &map[string]interface{}{
+		expected: map[string]interface{}{
 			"S": "",
 		},
-		wantErr: false,
+		hasError: false,
 	},
 }
 
-func TestStructToMap(t *testing.T) {
+func Test_StructToMap(t *testing.T) {
 	for _, testCase := range structToMapTestCases {
 		Convey(testCase.name, t, func() {
-			// act
+			// Act
 			actual, err := reflectfields.GetPublicValuesToMap(testCase.args.structObj)
 
-			// assert
-			if testCase.wantErr {
+			// Assert
+			if testCase.hasError {
 				Convey("Error is not nil", func() {
 					So(err, ShouldNotBeNil)
 				})
@@ -53,10 +53,6 @@ func TestStructToMap(t *testing.T) {
 			}
 
 			Convey("Expected map equals actual map", func() {
-				if testCase.wantErr {
-				} else {
-				}
-
 				So(actual, ShouldResemble, testCase.expected)
 			})
 		})

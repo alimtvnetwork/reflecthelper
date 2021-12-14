@@ -1,4 +1,4 @@
-package copier_test
+package copiertests
 
 import (
 	"testing"

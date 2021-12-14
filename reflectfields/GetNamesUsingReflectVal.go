@@ -22,14 +22,14 @@ func GetNamesUsingReflectVal(rv reflect.Value) (*reflectfield.SimpleHashset, err
 	}
 
 	if !structValue.IsValid() || structValueKind != reflect.Struct {
-		return reflectfield.EmptySimpleHashset(),
+		return reflectfield.Empty.SimpleHashset(),
 			errmsg.ExpectedButFound(reflect.Struct, structValueKind)
 	}
 
 	structType := structValue.Type()
 	fieldsLength := structType.NumField()
 	fieldsHashset :=
-		reflectfield.NewSimpleHashset(fieldsLength)
+		reflectfield.New.SimpleHashset.Cap(fieldsLength)
 	var name string
 
 	for i := 0; i < fieldsLength; i++ {

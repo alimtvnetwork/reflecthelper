@@ -1,59 +1,53 @@
 package reflectfield
 
 type SimpleHashset struct {
-	items *map[string]bool
+	items map[string]bool
 }
 
-func NewSimpleHashset(capacity int) *SimpleHashset {
-	newMap := make(map[string]bool, capacity)
+func (it *SimpleHashset) Add(item string) *SimpleHashset {
+	it.items[item] = true
 
-	return &SimpleHashset{items: &newMap}
+	return it
 }
 
-func EmptySimpleHashset() *SimpleHashset {
-	return NewSimpleHashset(0)
-}
-
-func (receiver *SimpleHashset) Add(item string) *SimpleHashset {
-	(*receiver.items)[item] = true
-
-	return receiver
-}
-
-func (receiver *SimpleHashset) Adds(items ...string) *SimpleHashset {
+func (it *SimpleHashset) Adds(items ...string) *SimpleHashset {
 	if items == nil {
-		return receiver
+		return it
 	}
 
 	for _, item := range items {
-		(*receiver.items)[item] = true
+		it.items[item] = true
 	}
 
-	return receiver
+	return it
 }
 
-func (receiver *SimpleHashset) Remove(item string) *SimpleHashset {
-	delete(*receiver.items, item)
+func (it *SimpleHashset) Remove(item string) *SimpleHashset {
+	_, has := it.items[item]
 
-	return receiver
+	if has {
+		delete(it.items, item)
+	}
+
+	return it
 }
 
-func (receiver *SimpleHashset) Has(item string) bool {
-	return (*receiver.items)[item] == true
+func (it *SimpleHashset) Has(item string) bool {
+	return it.items[item] == true
 }
 
-func (receiver *SimpleHashset) IsEmpty() bool {
-	return receiver.Length() == 0
+func (it *SimpleHashset) IsEmpty() bool {
+	return it.Length() == 0
 }
 
-func (receiver *SimpleHashset) HasItems() bool {
-	return receiver.Length() > 0
+func (it *SimpleHashset) HasItems() bool {
+	return it.Length() > 0
 }
 
-func (receiver *SimpleHashset) Length() int {
-	if receiver.items == nil {
+func (it *SimpleHashset) Length() int {
+	if it == nil || it.items == nil {
 		return 0
 	}
 
-	return len(*receiver.items)
+	return len(it.items)
 }

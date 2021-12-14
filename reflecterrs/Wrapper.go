@@ -9,95 +9,134 @@ import (
 )
 
 type Wrapper struct {
-	items    *[]error
+	items    []error
 	lastErr  error
 	hasError bool
 }
 
-func (errWrapper *Wrapper) IsEmpty() bool {
-	return !errWrapper.hasError
+func (it *Wrapper) IsEmpty() bool {
+	return it == nil || !it.hasError
 }
 
-func (errWrapper *Wrapper) Add(err error) {
+func (it *Wrapper) HasAnyError() bool {
+	return !it.IsEmpty()
+}
+
+func (it *Wrapper) IsSuccess() bool {
+	return it.IsEmpty()
+}
+
+func (it *Wrapper) IsFailed() bool {
+	return !it.IsEmpty()
+}
+
+func (it *Wrapper) IsValid() bool {
+	return it.IsEmpty()
+}
+
+func (it *Wrapper) Add(err error) *Wrapper {
 	if err == nil {
-		return
+		return it
 	}
 
-	*errWrapper.items = append(*errWrapper.items, err)
-	errWrapper.lastErr = err
-	errWrapper.hasError = true
+	it.items = append(it.items, err)
+	it.collectedError(err)
+
+	return it
 }
 
-func (errWrapper *Wrapper) Extend(other *Wrapper) {
-	if other.IsEmpty() {
-		return
-	}
+func (it *Wrapper) collectedError(err error) {
+	it.setLastError(err)
+	it.setHasError()
+}
 
-	*errWrapper.items = append(*errWrapper.items, *other.items...)
-	errWrapper.lastErr = other.lastErr
-	// we should set errWrapper.hasError = errWrapper.hasError || other.hasError
+func (it *Wrapper) setLastError(err error) {
+	it.lastErr = err
+}
+
+func (it *Wrapper) setHasError() {
+	// we should set it.hasError = it.hasError || other.hasError
 	// but as we've checked earlier, other must not be empty here
-	// so we can safely set true
-	errWrapper.hasError = true
+	// thus, we can safely set true
+	it.hasError = true
 }
 
-func (errWrapper *Wrapper) LastErr() error {
-	return errWrapper.lastErr
+func (it *Wrapper) AppendInto(other *Wrapper) *Wrapper {
+	if other.IsEmpty() {
+		return it
+	}
+
+	it.items = append(it.items, other.items...)
+	it.collectedError(other.lastErr)
+
+	return it
 }
 
-func (errWrapper *Wrapper) Length() int {
-	if !errWrapper.hasError {
+func (it *Wrapper) LastErr() error {
+	return it.lastErr
+}
+
+func (it *Wrapper) Length() int {
+	if it == nil || !it.hasError {
 		return 0
 	}
 
-	return len(*errWrapper.items)
+	return len(it.items)
 }
 
-func (errWrapper *Wrapper) Strings() *[]string {
-	if errWrapper.IsEmpty() {
+func (it *Wrapper) Strings() []string {
+	if it.IsEmpty() {
 		return nil
 	}
 
-	numErrors := errWrapper.Length()
+	numErrors := it.Length()
 	errStrings := make([]string, numErrors)
 
 	for i := 0; i < numErrors; i++ {
-		errStrings[i] = (*errWrapper.items)[i].Error()
+		errStrings[i] = it.items[i].Error()
 	}
 
-	return &errStrings
+	return errStrings
 }
 
-func (errWrapper *Wrapper) String() string {
-	errStrings := errWrapper.Strings()
+func (it *Wrapper) String() string {
+	if it.IsEmpty() {
+		return ""
+	}
+
+	errStrings := it.Strings()
 
 	if errStrings == nil {
 		return ""
 	}
 
 	return strings.Join(
-		*errStrings,
+		errStrings,
 		consts.UnixNewLine)
 }
 
-func (errWrapper *Wrapper) Handle() {
-	if errWrapper.IsEmpty() {
+func (it *Wrapper) Handle() {
+	if it.IsEmpty() {
 		return
 	}
 
-	panic(errWrapper.String())
+	panic(it.String())
 }
 
-func (errWrapper *Wrapper) HandleWithMsg(newMessage string) {
-	if errWrapper.IsEmpty() {
+func (it *Wrapper) HandleWithMsg(newMessage string) {
+	if it.IsEmpty() {
 		return
 	}
 
-	message := fmt.Sprint(newMessage, consts.UnixNewLine, errWrapper.String())
+	message := fmt.Sprint(newMessage, consts.UnixNewLine, it.String())
 
 	panic(message)
 }
 
-func (errWrapper *Wrapper) GetAsSingleError() error {
-	return errors.New(errWrapper.String())
+func (it *Wrapper) GetAsSingleError() error {
+	if it.IsEmpty() {
+		return nil
+	}
+
+	return errors.New(it.String())
 }

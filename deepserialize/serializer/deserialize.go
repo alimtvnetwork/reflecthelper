@@ -65,7 +65,7 @@ func decodeMap(genericMap *reflecttype.GenericMap, rv reflect.Value) *reflecterr
 		errDecodeAnyForKey := decodeAny(key, rvKey.Elem())
 
 		if !errDecodeAnyForKey.IsEmpty() {
-			errDecodeMap.Extend(errDecodeAnyForKey)
+			errDecodeMap.AppendInto(errDecodeAnyForKey)
 
 			continue
 		}
@@ -73,7 +73,7 @@ func decodeMap(genericMap *reflecttype.GenericMap, rv reflect.Value) *reflecterr
 		errDecodeAnyForValue := decodeAny(value, rvValue.Elem())
 
 		if !errDecodeAnyForValue.IsEmpty() {
-			errDecodeMap.Extend(errDecodeAnyForValue)
+			errDecodeMap.AppendInto(errDecodeAnyForValue)
 
 			continue
 		}
@@ -116,7 +116,7 @@ func decodeStruct(genericStruct *reflecttype.GenericStruct, rv reflect.Value) *r
 		}
 
 		errDecodeAnyForField := decodeAny(value, field)
-		errDecodeStruct.Extend(errDecodeAnyForField)
+		errDecodeStruct.AppendInto(errDecodeAnyForField)
 	}
 
 	// all decoded
@@ -149,7 +149,7 @@ func decodeSlice(genericSlice *reflecttype.GenericSlice, rv reflect.Value) *refl
 
 	for i := 0; i < sliceLen; i++ {
 		errDecodeAny := decodeAny((*resultSlice)[i], rv.Index(i))
-		errDecodeSlice.Extend(errDecodeAny)
+		errDecodeSlice.AppendInto(errDecodeAny)
 	}
 
 	return errDecodeSlice
@@ -198,7 +198,7 @@ func decodeAny(any *reflecttype.Arbitrary, rv reflect.Value) *reflecterrs.Wrappe
 		}
 
 		errDecodeSlice := decodeSlice(genericSlice, rv)
-		errDecodeAny.Extend(errDecodeSlice)
+		errDecodeAny.AppendInto(errDecodeSlice)
 
 		return errDecodeAny
 	case reflect.Struct:
@@ -211,7 +211,7 @@ func decodeAny(any *reflecttype.Arbitrary, rv reflect.Value) *reflecterrs.Wrappe
 		}
 
 		errDecodeStruct := decodeStruct(genericStruct, rv)
-		errDecodeAny.Extend(errDecodeStruct)
+		errDecodeAny.AppendInto(errDecodeStruct)
 
 		return errDecodeAny
 	case reflect.Map:
@@ -224,7 +224,7 @@ func decodeAny(any *reflecttype.Arbitrary, rv reflect.Value) *reflecterrs.Wrappe
 		}
 
 		errDecodeMap := decodeMap(genericMap, rv)
-		errDecodeAny.Extend(errDecodeMap)
+		errDecodeAny.AppendInto(errDecodeMap)
 
 		return errDecodeAny
 	case reflect.Ptr:
@@ -240,7 +240,7 @@ func decodeAny(any *reflecttype.Arbitrary, rv reflect.Value) *reflecterrs.Wrappe
 		}
 
 		errDecodeAnyRecursive := decodeAny(any, rv.Elem())
-		errDecodeAny.Extend(errDecodeAnyRecursive)
+		errDecodeAny.AppendInto(errDecodeAnyRecursive)
 
 		return errDecodeAny
 	// TODO: Array creation at runtime

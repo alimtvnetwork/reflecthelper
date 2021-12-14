@@ -37,7 +37,7 @@ To set for Unix:
 
 `expoort GOPRIVATE=[AddExistingOnes;]gitlab.com/evatix-go`
 
-## Why *reflecthelper*?
+## Why `reflecthelper`?
 
 ## Examples
 
@@ -88,6 +88,8 @@ func main() {
 Any other packages used
 
 ## Links
+
+* [go - Using reflect, how do you set the value of a struct field? - Stack Overflow](https://stackoverflow.com/questions/6395076/using-reflect-how-do-you-set-the-value-of-a-struct-field/6396678#6396678)
 
 ## Issues
 

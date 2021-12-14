@@ -10,9 +10,7 @@ func Empty() *Wrapper {
 	items := make([]error, 0)
 
 	return &Wrapper{
-		items:    &items,
-		lastErr:  nil,
-		hasError: false,
+		items: items,
 	}
 }
 
@@ -24,8 +22,6 @@ func NewUsingCap(cap int) *Wrapper {
 	items := make([]error, 0, cap)
 
 	return &Wrapper{
-		items:    &items,
-		lastErr:  nil,
-		hasError: false,
+		items: items,
 	}
 }

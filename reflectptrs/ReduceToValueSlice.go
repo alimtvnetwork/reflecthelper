@@ -6,6 +6,8 @@ import (
 	"gitlab.com/evatix-go/reflecthelper/internal/consts"
 )
 
+// ReduceToValueSlice
+//
 // input can be ptr, interface or or slice or struct to struct.
 //
 // Best input to be struct. Returns struct, if it was not struct then returns error
@@ -17,7 +19,9 @@ func ReduceToValueSlice(input interface{}) *ReducedResult {
 		isPtrInterfaceSliceSkipFunc)
 }
 
-// input can be ptr, interface or or slice or struct to struct.
+// ReduceToValueSliceUsingMaxTries
+//
+// input can be ptr, interface or slice or struct to struct.
 //
 // Best input to be struct. Returns struct, if it was not struct then returns error
 //
