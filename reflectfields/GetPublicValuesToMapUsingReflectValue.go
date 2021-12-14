@@ -8,7 +8,7 @@ import (
 
 // GetPublicValuesToMapUsingReflectValue only returns exported or public fields map value information.
 func GetPublicValuesToMapUsingReflectValue(structValue reflect.Value) (
-	*map[string]interface{}, error,
+	map[string]interface{}, error,
 ) {
 	if structValue.Kind() != reflect.Struct {
 		return nil, errmsg.ExpectedButFound(reflect.Struct, structValue.Kind())
@@ -30,5 +30,5 @@ func GetPublicValuesToMapUsingReflectValue(structValue reflect.Value) (
 		fieldToValueMap[fieldStruct.Name] = field.Interface()
 	}
 
-	return &fieldToValueMap, nil
+	return fieldToValueMap, nil
 }

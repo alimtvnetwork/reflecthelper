@@ -17,7 +17,10 @@ func Type(any interface{}, typeName string) bool {
 	return fmt.Sprintf(consts.SprintFTypeFormat, any) == typeName
 }
 
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
+// BytesOrBytesPointer
+//
+// Examples :
+//  https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
 func BytesOrBytesPointer(any interface{}) (isBytes bool, bytesPtr *[]byte) {
 	reflectValueOfAny := reflect.ValueOf(any)
 	isPtr := reflectValueOfAny.Kind() == reflect.Ptr
@@ -44,7 +47,10 @@ func BytesOrBytesPointer(any interface{}) (isBytes bool, bytesPtr *[]byte) {
 	return false, nil
 }
 
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
+// StringOrStringPointer
+//
+// Examples :
+//  https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
 func StringOrStringPointer(any interface{}) (isString bool, stringPointer *string) {
 	reflectValueOfAny := reflect.ValueOf(any)
 	isPtr := reflectValueOfAny.Kind() == reflect.Ptr
@@ -70,7 +76,10 @@ func StringOrStringPointer(any interface{}) (isString bool, stringPointer *strin
 	return false, nil
 }
 
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
+// StringsOrStringsPointer
+//
+// Examples :
+//  https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
 func StringsOrStringsPointer(any interface{}) (isStrings bool, stringsPtr *[]string) {
 	reflectValueOfAny := reflect.ValueOf(any)
 	isPtr := reflectValueOfAny.Kind() == reflect.Ptr
@@ -101,7 +110,10 @@ func StringsOrStringsPointer(any interface{}) (isStrings bool, stringsPtr *[]str
 	return false, nil
 }
 
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
+// IntegersOrIntegersPointer
+//
+// Examples :
+//  https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
 func IntegersOrIntegersPointer(any interface{}) (isIntegers bool, integersResults *[]int) {
 	reflectValueOfAny := reflect.ValueOf(any)
 	isPtr := reflectValueOfAny.Kind() == reflect.Ptr
@@ -131,7 +143,10 @@ func IntegersOrIntegersPointer(any interface{}) (isIntegers bool, integersResult
 	return false, nil
 }
 
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
+// IntegerOrIntegerPointer
+//
+// Examples :
+//  https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
 func IntegerOrIntegerPointer(any interface{}) (isInteger bool, intPtr *int) {
 	reflectValueOfAny := reflect.ValueOf(any)
 	isPtr := reflectValueOfAny.Kind() == reflect.Ptr
@@ -157,13 +172,10 @@ func IntegerOrIntegerPointer(any interface{}) (isInteger bool, intPtr *int) {
 	return false, nil
 }
 
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
-// TODO implement this method
-// func TypeOf(any interface{}, converterFunc func(reflectType reflect.Type, out interface{})) (isTypeMatches bool) {
+// Integer
 //
-// }
-
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
+// Examples :
+//  https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
 func Integer(any interface{}) (isInteger bool, intValue int) {
 	isIntegerResult, intPtr := IntegerOrIntegerPointer(any)
 
@@ -279,8 +291,11 @@ func Float64sOrFloat64sPointer(any interface{}) (isFloat64 bool, floats *[]float
 	return false, nil
 }
 
-// Examples : https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
-func String(any interface{}) (isStrings bool, str string) {
+// String
+//
+// Examples :
+//  https://play.golang.org/p/9XUt9Jf11WG | https://play.golang.org/p/oMAxxSzAP7F
+func String(any interface{}) (isString bool, str string) {
 	isStr, strPtr := StringOrStringPointer(any)
 
 	if strPtr != nil {

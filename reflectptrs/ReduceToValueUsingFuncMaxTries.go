@@ -6,6 +6,8 @@ import (
 	"gitlab.com/evatix-go/reflecthelper/internal/consts"
 )
 
+// ReduceToValueUsingFuncMaxTries
+//
 // isKindSkipFunc return true when want to skip for reduction
 // Examples can be
 //  - For ptr reduce return true for isKindSkipFunc -> kind == reflect.Ptr

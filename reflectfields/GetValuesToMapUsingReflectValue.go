@@ -10,7 +10,7 @@ import (
 //
 // However, this one will be slower in performance than GetPublicValuesToMap.
 func GetValuesToMapUsingReflectValue(structValue reflect.Value) (
-	*map[string]interface{}, error,
+	map[string]interface{}, error,
 ) {
 	structType := structValue.Type()
 	structNumFields := structType.NumField()
@@ -29,7 +29,8 @@ func GetValuesToMapUsingReflectValue(structValue reflect.Value) (
 		fieldValue := structValue.Field(i)
 
 		if fieldType.PkgPath != "" {
-			unexportedField := reflect.NewAt(fieldType.Type,
+			unexportedField := reflect.NewAt(
+				fieldType.Type,
 				unsafe.Pointer(fieldValue.UnsafeAddr())).Elem()
 			fieldToValueMap[fieldType.Name] = unexportedField.Interface()
 		} else {
@@ -37,5 +38,5 @@ func GetValuesToMapUsingReflectValue(structValue reflect.Value) (
 		}
 	}
 
-	return &fieldToValueMap, nil
+	return fieldToValueMap, nil
 }

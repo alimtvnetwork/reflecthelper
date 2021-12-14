@@ -148,7 +148,7 @@ func decodeMap(jsonSlice *[]interface{}, userMap reflect.Value) *reflecterrs.Wra
 		errDecodeAnyForKey := decodeAny(keyMap, rvKey)
 
 		if !errDecodeAnyForKey.IsEmpty() {
-			errDecodeMap.Extend(errDecodeAnyForKey)
+			errDecodeMap.AppendInto(errDecodeAnyForKey)
 
 			continue
 		}
@@ -156,7 +156,7 @@ func decodeMap(jsonSlice *[]interface{}, userMap reflect.Value) *reflecterrs.Wra
 		errDecodeAnyForValue := decodeAny(valueMap, rvValue)
 
 		if !errDecodeAnyForValue.IsEmpty() {
-			errDecodeMap.Extend(errDecodeAnyForValue)
+			errDecodeMap.AppendInto(errDecodeAnyForValue)
 
 			continue
 		}
@@ -205,7 +205,7 @@ func decodeStruct(jsonMap map[string]interface{}, userStruct reflect.Value) *ref
 		}
 
 		errDecodeAnyForField := decodeAny(valueMap, field)
-		errDecodeStruct.Extend(errDecodeAnyForField)
+		errDecodeStruct.AppendInto(errDecodeAnyForField)
 	}
 
 	// all decoded
@@ -248,7 +248,7 @@ func decodeSlice(jsonSlice *[]interface{}, userSlice reflect.Value) *reflecterrs
 		}
 
 		errDecodeAny := decodeAny(jsonMap, userSlice.Index(i))
-		errDecodeSlice.Extend(errDecodeAny)
+		errDecodeSlice.AppendInto(errDecodeAny)
 	}
 
 	// all value set
@@ -315,7 +315,7 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterrs.Wr
 		}
 
 		errDecodeSlice := decodeSlice(&jsonSlice, rv)
-		errDecodeAny.Extend(errDecodeSlice)
+		errDecodeAny.AppendInto(errDecodeSlice)
 
 		return errDecodeAny
 	case reflect.Struct:
@@ -342,7 +342,7 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterrs.Wr
 		}
 
 		errDecodeStruct := decodeStruct(jsonStruct, rv)
-		errDecodeAny.Extend(errDecodeStruct)
+		errDecodeAny.AppendInto(errDecodeStruct)
 
 		return errDecodeAny
 	case reflect.Map:
@@ -369,7 +369,7 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterrs.Wr
 		}
 
 		errDecodeMap := decodeMap(&jsonMap, rv)
-		errDecodeAny.Extend(errDecodeMap)
+		errDecodeAny.AppendInto(errDecodeMap)
 
 		return errDecodeAny
 	case reflect.Ptr:
@@ -385,7 +385,7 @@ func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterrs.Wr
 		}
 
 		errDecodeAnyRecursive := decodeAny(jsonMap, rv.Elem())
-		errDecodeAny.Extend(errDecodeAnyRecursive)
+		errDecodeAny.AppendInto(errDecodeAnyRecursive)
 
 		return errDecodeAny
 	// TODO: add support for Array and Interface

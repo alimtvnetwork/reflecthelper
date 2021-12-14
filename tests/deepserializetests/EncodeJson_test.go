@@ -1,4 +1,4 @@
-package deepserialize_test
+package deepserializetests
 
 import (
 	"testing"
@@ -9,7 +9,7 @@ import (
 )
 
 // TODO: organize the tests
-func TestEncodeJSON(t *testing.T) {
+func Test_EncodeJson(t *testing.T) {
 	type T struct {
 		a int
 		b string

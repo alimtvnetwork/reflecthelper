@@ -4,7 +4,7 @@ import "fmt"
 
 type Variant string
 
-var (
+const (
 	FieldIsNotPresentIn              Variant = "field is not present in %q"
 	FieldIsNotExportedIn             Variant = "field is not exported in %q"
 	FieldIsNilIn                     Variant = "field is nil in %q"
@@ -15,14 +15,18 @@ var (
 	FieldNameIsNotPresentInMsgFormat Variant = "field [%s] is not present in %s"
 )
 
-func (receiver *Variant) String() string {
-	return *(*string)(receiver)
+func (it Variant) String() string {
+	return (string)(it)
 }
 
-func (receiver *Variant) Value() string {
-	return *(*string)(receiver)
+func (it Variant) Value() string {
+	return (string)(it)
 }
 
-func (receiver *Variant) Error(params ...interface{}) error {
-	return fmt.Errorf(receiver.Value(), params...)
+func (it Variant) Error(params ...interface{}) error {
+	return fmt.Errorf(it.Value(), params...)
+}
+
+func (it Variant) ErrorNoArgs() error {
+	return fmt.Errorf(it.Value())
 }

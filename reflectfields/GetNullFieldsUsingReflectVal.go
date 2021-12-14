@@ -7,6 +7,8 @@ import (
 	"gitlab.com/evatix-go/reflecthelper/reflectfield"
 )
 
+// GetNullFieldsUsingReflectVal
+//
 // if not valid then returns empty
 //
 // Includes both public privates.
@@ -32,11 +34,11 @@ func GetNullFieldsUsingReflectVal(
 	}
 
 	if !structValue.IsValid() || structValueKind != reflect.Struct {
-		return reflectfield.EmptySimpleHashset()
+		return reflectfield.Empty.SimpleHashset()
 	}
 
 	structNumFields := structType.NumField()
-	hashset := reflectfield.NewSimpleHashset(structNumFields)
+	hashset := reflectfield.New.SimpleHashset.Cap(structNumFields)
 	var fieldValue reflect.Value
 	var fieldType reflect.StructField
 

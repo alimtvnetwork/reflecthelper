@@ -24,7 +24,8 @@ func main() {
 	// TestSameNameDifferentType()
 	// TestNewGetter()
 	// TestNewGetterArray()
-	TestNewGetterTypeConvertible()
+	// TestNewGetterTypeConvertible()
+	nestedFieldsExpandExampleTest01()
 }
 
 func TestWithDifferentFieldType() {
@@ -69,7 +70,7 @@ func TestFieldMap() {
 		},
 	}
 
-	f := reflectfield.NewFieldsMap(&t, 1)
+	f := reflectfield.New.FieldsMap.Any(1, &t)
 
 	aw := f.GetWrapper("a")
 
@@ -783,7 +784,7 @@ func testErr() {
 
 	fmt.Println(ew2.String())
 
-	ew.Extend(ew2)
+	ew.AppendInto(ew2)
 
 	fmt.Println(ew)
 

@@ -76,7 +76,7 @@ func encodeAny(rv reflect.Value) (*reflecttype.Arbitrary, *reflecterrs.Wrapper) 
 		encodedSlice, errSlice := encodeSlice(rv)
 
 		if !errSlice.IsEmpty() {
-			errWrapper.Extend(errSlice)
+			errWrapper.AppendInto(errSlice)
 
 			return nil, errWrapper
 		}
@@ -86,7 +86,7 @@ func encodeAny(rv reflect.Value) (*reflecttype.Arbitrary, *reflecterrs.Wrapper) 
 		encodedStruct, errStruct := encodeStruct(rv)
 
 		if !errStruct.IsEmpty() {
-			errWrapper.Extend(errStruct)
+			errWrapper.AppendInto(errStruct)
 
 			return nil, errWrapper
 		}
@@ -96,7 +96,7 @@ func encodeAny(rv reflect.Value) (*reflecttype.Arbitrary, *reflecterrs.Wrapper) 
 		encodedMap, errMap := encodeMap(rv)
 
 		if !errMap.IsEmpty() {
-			errWrapper.Extend(errMap)
+			errWrapper.AppendInto(errMap)
 
 			return nil, errWrapper
 		}
@@ -142,7 +142,7 @@ func encodeMap(mapValue reflect.Value) (*reflecttype.GenericMap, *reflecterrs.Wr
 		key, encodeAnyErrForKey := encodeAny(mapIter.Key())
 
 		if !encodeAnyErrForKey.IsEmpty() {
-			encodeMapErr.Extend(encodeAnyErrForKey)
+			encodeMapErr.AppendInto(encodeAnyErrForKey)
 
 			continue
 		}
@@ -150,7 +150,7 @@ func encodeMap(mapValue reflect.Value) (*reflecttype.GenericMap, *reflecterrs.Wr
 		value, encodeAnyErrForValue := encodeAny(mapIter.Value())
 
 		if !encodeAnyErrForValue.IsEmpty() {
-			encodeMapErr.Extend(encodeAnyErrForKey)
+			encodeMapErr.AppendInto(encodeAnyErrForKey)
 
 			continue
 		}
@@ -190,7 +190,7 @@ func encodeSlice(sliceValue reflect.Value) (*reflecttype.GenericSlice, *reflecte
 		any, errEncodeAnyForValue := encodeAny(value)
 
 		if !errEncodeAnyForValue.IsEmpty() {
-			encodeSliceErr.Extend(errEncodeAnyForValue)
+			encodeSliceErr.AppendInto(errEncodeAnyForValue)
 
 			continue
 		}
@@ -221,7 +221,7 @@ func encodeStruct(structValue reflect.Value) (*reflecttype.GenericStruct, *refle
 		encodedValue, errEncodeAnyForValue := encodeAny(value)
 
 		if !errEncodeAnyForValue.IsEmpty() {
-			encodeStructErr.Extend(errEncodeAnyForValue)
+			encodeStructErr.AppendInto(errEncodeAnyForValue)
 
 			continue
 		}

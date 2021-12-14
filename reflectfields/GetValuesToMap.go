@@ -10,7 +10,7 @@ import (
 // However, this one will be slower in performance than GetPublicValuesToMap.
 //
 // Under the hood it usages GetValuesToMapUsingReflectValue
-func GetValuesToMap(inputStruct interface{}) (*map[string]interface{}, error) {
+func GetValuesToMap(inputStruct interface{}) (map[string]interface{}, error) {
 	rv := reflect.ValueOf(inputStruct)
 
 	return GetValuesToMapUsingReflectValue(rv)

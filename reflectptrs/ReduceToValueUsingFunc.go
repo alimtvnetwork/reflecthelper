@@ -4,6 +4,8 @@ import (
 	"reflect"
 )
 
+// ReduceToValueUsingFunc
+//
 // isKindSkipFunc return true when want to skip for reduction
 // Examples can be
 //  - For ptr reduce return true for isKindSkipFunc -> kind == reflect.Ptr

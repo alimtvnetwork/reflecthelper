@@ -6,6 +6,8 @@ import (
 	"gitlab.com/evatix-go/reflecthelper/reflectfield"
 )
 
+// GetNullFields
+//
 // Includes both public privates.
 func GetNullFields(
 	any interface{},

@@ -42,6 +42,8 @@ func (e Enhance) Is(another Enhance) bool {
 	return e == another
 }
 
+// IsAny
+//
 // nil returns false
 //
 // returns true if any true
@@ -175,6 +177,8 @@ func (e Enhance) IsArrayOrSliceOrMap() bool {
 	return e == Array || e == Slice || e == Map
 }
 
+// IsInteger
+//
 // int, int8, 16, 32, 64
 func (e Enhance) IsInteger() bool {
 	return e == Int ||
@@ -184,12 +188,16 @@ func (e Enhance) IsInteger() bool {
 		e == Int64
 }
 
+// IsFloatingPoint
+//
 // float32, 64
 func (e Enhance) IsFloatingPoint() bool {
 	return e == Float32 ||
 		e == Float64
 }
 
+// IsUnsignedInteger
+//
 // uint, uint8, 16, 32, 64
 func (e Enhance) IsUnsignedInteger() bool {
 	return e == Uint ||
@@ -199,6 +207,8 @@ func (e Enhance) IsUnsignedInteger() bool {
 		e == Uint64
 }
 
+// IsStructOrInterface
+//
 // uint, uint8, 16, 32, 64
 func (e Enhance) IsStructOrInterface() bool {
 	return e == Struct ||
