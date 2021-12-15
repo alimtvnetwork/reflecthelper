@@ -41,7 +41,7 @@ func (it *RequestResponseTestWrapper) IsMismatchOkay(
 	for fieldName, mismatchFieldType := range response.MismatchFields {
 		receivedMismatched, has := it.ExpectedMismatch[fieldName]
 
-		if !has || receivedMismatched != mismatchFieldType {
+		if !has || receivedMismatched != mismatchFieldType.Actual {
 			return false
 		}
 	}

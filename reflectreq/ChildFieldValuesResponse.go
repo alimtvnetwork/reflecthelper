@@ -13,7 +13,7 @@ type ChildFieldValuesResponse struct {
 	InputType          reflect.Type
 	FoundItemsMap      map[string]interface{} // Key -> "Field1.Field2.Field3", Val => which matches expectation
 	MissingQueries     []string
-	MismatchFields     map[string]interface{} // Key -> "Field1.Field2.Field3", Val => Actual or Current values
+	MismatchFields     map[string]MismatchValue // Key -> "Field1.Field2.Field3"
 	verifyError        error
 	verifyErrorMessage *string
 	IsOkay             bool
@@ -114,15 +114,10 @@ func (it *ChildFieldValuesResponse) VerifyErrorMessage() string {
 		errSlice = append(
 			errSlice,
 			valuesExpectationMessage)
-		for mismatchQueryName, currentValue := range it.MismatchFields {
-			expectationMessage := fmt.Sprintf(
-				consts.QueryFieldNameToActualLogFormat,
-				mismatchQueryName,
-				currentValue)
-
+		for _, mismatchValue := range it.MismatchFields {
 			errSlice = append(
 				errSlice,
-				expectationMessage)
+				mismatchValue.String())
 		}
 	}
 

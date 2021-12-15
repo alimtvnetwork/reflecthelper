@@ -1,8 +1,6 @@
 package reflectreq
 
 import (
-	"reflect"
-
 	"gitlab.com/evatix-go/reflecthelper/reflectfield"
 )
 
@@ -22,7 +20,7 @@ func (it *childResponseOf) Tags(
 			request.FieldNameQueries()...)
 
 	mismatchMap := make(
-		map[string]reflect.StructTag,
+		map[string]MismatchTagStruct,
 		request.Length()/3)
 
 	for fieldQueryKey, actualTag := range foundQueriesMap {
@@ -33,7 +31,11 @@ func (it *childResponseOf) Tags(
 		}
 
 		// not matching
-		mismatchMap[fieldQueryKey] = actualTag
+		mismatchMap[fieldQueryKey] = MismatchTagStruct{
+			FieldQueryName: fieldQueryKey,
+			Actual:         actualTag,
+			Expected:       expectedTag,
+		}
 	}
 
 	return &ChildFieldTagsResponse{
@@ -60,7 +62,7 @@ func (it *childResponseOf) TagsString(
 			request.FieldNameQueries()...)
 
 	mismatchMap := make(
-		map[string]string,
+		map[string]MismatchTagString,
 		request.Length()/3)
 
 	foundQueriesActualMap := make(
@@ -75,7 +77,11 @@ func (it *childResponseOf) TagsString(
 		}
 
 		// not matching
-		mismatchMap[fieldQueryKey] = actualString
+		mismatchMap[fieldQueryKey] = MismatchTagString{
+			FieldQueryName: fieldQueryKey,
+			Actual:         actualString,
+			Expected:       expectedTag,
+		}
 	}
 
 	for s, tag := range foundQueriesMap {
@@ -92,6 +98,15 @@ func (it *childResponseOf) TagsString(
 	}
 }
 
+func (it *childResponseOf) TypesUsingValues(
+	request *ChildFieldTypesValueExpectationRequest,
+) *ChildFieldTypesResponse {
+	newReq := request.
+		ChildFieldTypesExpectationRequest()
+
+	return it.Types(newReq)
+}
+
 func (it *childResponseOf) Types(
 	request *ChildFieldTypesExpectationRequest,
 ) *ChildFieldTypesResponse {
@@ -106,18 +121,22 @@ func (it *childResponseOf) Types(
 			request.FieldNameQueries()...)
 
 	mismatchMap := make(
-		map[string]reflect.Type,
+		map[string]MismatchType,
 		request.Length()/3)
 
-	for fieldQueryKey, reflectType := range foundQueriesMap {
-		requestedType := request.FieldsNameQueryRequestMap[fieldQueryKey]
+	for fieldQueryKey, actualType := range foundQueriesMap {
+		expectedType := request.FieldsNameQueryRequestMap[fieldQueryKey]
 
-		if requestedType == reflectType {
+		if expectedType == actualType {
 			continue
 		}
 
 		// not matching
-		mismatchMap[fieldQueryKey] = reflectType
+		mismatchMap[fieldQueryKey] = MismatchType{
+			FieldQueryName: fieldQueryKey,
+			Actual:         actualType,
+			Expected:       expectedType,
+		}
 	}
 
 	return &ChildFieldTypesResponse{
@@ -162,18 +181,23 @@ func (it *childResponseOf) ValuesUsingFunc(
 			request.FieldNameQueries()...)
 
 	mismatchMap := make(
-		map[string]interface{},
+		map[string]MismatchValue,
 		request.Length()/3)
 
 	for fieldQueryKey, actualOrCurrentValue := range foundQueriesMap {
-		requestedValue := request.FieldsNameQueryRequestMap[fieldQueryKey]
+		expectedValue := request.FieldsNameQueryRequestMap[fieldQueryKey]
 
-		if requestedValue == actualOrCurrentValue {
+		if expectedValue == actualOrCurrentValue {
+			// TODO fix compare method
 			continue
 		}
 
 		// not matching
-		mismatchMap[fieldQueryKey] = actualOrCurrentValue
+		mismatchMap[fieldQueryKey] = MismatchValue{
+			FieldQueryName: fieldQueryKey,
+			Actual:         actualOrCurrentValue,
+			Expected:       expectedValue,
+		}
 	}
 
 	return &ChildFieldValuesResponse{
