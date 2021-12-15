@@ -9,9 +9,9 @@ import (
 	"gitlab.com/evatix-go/reflecthelper/reflectkind"
 )
 
-type newFieldsMapCreator struct{}
+type newStructFieldsMapCreator struct{}
 
-func (it *newFieldsMapCreator) AnyDefault(
+func (it *newStructFieldsMapCreator) AnyDefault(
 	anyItem interface{},
 ) *StructFieldsMap {
 	return it.Any(
@@ -19,7 +19,7 @@ func (it *newFieldsMapCreator) AnyDefault(
 		anyItem)
 }
 
-func (it *newFieldsMapCreator) AnyStruct(
+func (it *newStructFieldsMapCreator) AnyStruct(
 	anyItem interface{},
 ) *StructFieldsMap {
 	return it.Any(
@@ -27,17 +27,17 @@ func (it *newFieldsMapCreator) AnyStruct(
 		anyItem)
 }
 
-func (it *newFieldsMapCreator) Invalid() *StructFieldsMap {
+func (it *newStructFieldsMapCreator) Invalid() *StructFieldsMap {
 	return &StructFieldsMap{
 		WrappersMap: map[string]*Wrapper{},
 	}
 }
 
-func (it *newFieldsMapCreator) Null() *StructFieldsMap {
+func (it *newStructFieldsMapCreator) Null() *StructFieldsMap {
 	return nil
 }
 
-func (it *newFieldsMapCreator) UsingRawParams(
+func (it *newStructFieldsMapCreator) UsingRawParams(
 	rawAnyValue interface{},
 	kind reflect.Kind,
 	structValue reflect.Value,
@@ -114,7 +114,7 @@ func (it *newFieldsMapCreator) UsingRawParams(
 // UsingReflectValDefault
 //
 // level defaultPointerReductionLevel
-func (it *newFieldsMapCreator) UsingReflectValDefault(
+func (it *newStructFieldsMapCreator) UsingReflectValDefault(
 	rawAnyValue interface{},
 	structValue reflect.Value,
 ) *StructFieldsMap {
@@ -127,7 +127,7 @@ func (it *newFieldsMapCreator) UsingReflectValDefault(
 // UsingReflectValStruct
 //
 // level 0
-func (it *newFieldsMapCreator) UsingReflectValStruct(
+func (it *newStructFieldsMapCreator) UsingReflectValStruct(
 	rawAnyValue interface{},
 	structValue reflect.Value,
 ) *StructFieldsMap {
@@ -140,7 +140,7 @@ func (it *newFieldsMapCreator) UsingReflectValStruct(
 // UsingReflectVal
 //
 // level -1 : represent unlimited loops to get `*****ToValue` to `ToValue`
-func (it *newFieldsMapCreator) UsingReflectVal(
+func (it *newStructFieldsMapCreator) UsingReflectVal(
 	pointerReductionLevel int,
 	rawAnyValue interface{},
 	structValue reflect.Value,
@@ -275,7 +275,7 @@ func (it *newFieldsMapCreator) UsingReflectVal(
 // Any
 //
 // level -1 : represent unlimited loops to get `*****ToValue` to `ToValue`
-func (it *newFieldsMapCreator) Any(
+func (it *newStructFieldsMapCreator) Any(
 	pointerReduceLevel int,
 	structInput interface{},
 ) *StructFieldsMap {
@@ -287,7 +287,7 @@ func (it *newFieldsMapCreator) Any(
 		structValue)
 }
 
-func (it *newFieldsMapCreator) AnyItems(
+func (it *newStructFieldsMapCreator) AnyItems(
 	pointerReductionLevel int,
 	inputs ...interface{},
 ) []*StructFieldsMap {

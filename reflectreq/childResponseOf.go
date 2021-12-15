@@ -13,7 +13,7 @@ func (it *childResponseOf) Tags(
 ) *ChildFieldTagsResponse {
 	fieldsMap := reflectfield.
 		New.
-		FieldsMap.
+		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)
 
 	foundQueriesMap, missingElements := fieldsMap.
@@ -51,7 +51,7 @@ func (it *childResponseOf) TagsString(
 ) *ChildFieldTagsStringResponse {
 	fieldsMap := reflectfield.
 		New.
-		FieldsMap.
+		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)
 
 	foundQueriesMap, missingElements := fieldsMap.
@@ -97,7 +97,7 @@ func (it *childResponseOf) Types(
 ) *ChildFieldTypesResponse {
 	fieldsMap := reflectfield.
 		New.
-		FieldsMap.
+		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)
 
 	foundQueriesMap, missingElements := fieldsMap.
@@ -152,7 +152,7 @@ func (it *childResponseOf) ValuesUsingFunc(
 ) *ChildFieldValuesResponse {
 	fieldsMap := reflectfield.
 		New.
-		FieldsMap.
+		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)
 
 	foundQueriesMap, missingElements := fieldsMap.

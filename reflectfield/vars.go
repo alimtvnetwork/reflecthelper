@@ -4,11 +4,11 @@ import "reflect"
 
 var (
 	New = &newCreator{
-		FieldsMap:     &newFieldsMapCreator{},
-		Wrapper:       &newWrapperCreator{},
-		SimpleHashset: &newSimpleHashsetCreator{},
-		SimpleWrapper: &newSimpleWrapperCreator{},
-		MethodWrapper: &newMethodWrapperCreator{},
+		StructFieldsMap: &newStructFieldsMapCreator{},
+		Wrapper:         &newWrapperCreator{},
+		SimpleHashset:   &newSimpleHashsetCreator{},
+		SimpleWrapper:   &newSimpleWrapperCreator{},
+		MethodWrapper:   &newMethodWrapperCreator{},
 	}
 	Empty           = &emptyCreator{}
 	allIntegerKinds = []reflect.Kind{

@@ -15,7 +15,7 @@ func Test_StructWithNilPtrField(t *testing.T) {
 
 	es := MyStruct{nil}
 
-	fm := reflectfield.New.FieldsMap.Any(LevelAll, &es)
+	fm := reflectfield.New.StructFieldsMap.Any(LevelAll, &es)
 
 	convey.Convey("Empty struct with 1 nil field", t, func() {
 		convey.Convey("Should be invalid", func() {

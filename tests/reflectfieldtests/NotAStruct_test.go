@@ -15,7 +15,7 @@ import (
 func Test_NotAStruct(t *testing.T) {
 	value := 75
 
-	fm := reflectfield.New.FieldsMap.Any(
+	fm := reflectfield.New.StructFieldsMap.Any(
 		LevelAll,
 		value)
 

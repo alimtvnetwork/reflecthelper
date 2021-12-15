@@ -15,7 +15,7 @@ func Test_StructWithPtrField(t *testing.T) {
 
 	es := MyStruct{new(int)}
 	fm := reflectfield.New.
-		FieldsMap.
+		StructFieldsMap.
 		Any(Level1, &es)
 
 	convey.Convey("Empty struct with no fields", t, func() {

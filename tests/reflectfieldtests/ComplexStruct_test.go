@@ -43,7 +43,7 @@ func Test_ComplexStruct(t *testing.T) {
 		},
 	}
 
-	fm := reflectfield.New.FieldsMap.Any(LevelAll, ms)
+	fm := reflectfield.New.StructFieldsMap.Any(LevelAll, ms)
 
 	Convey("Complex struct with multiple fields", t, func() {
 		Convey("Should initialize all fields", func() {

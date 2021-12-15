@@ -571,7 +571,7 @@ func (it *StructFieldsMap) FilterFieldNamesToFieldsMap(
 	fieldNames ...string,
 ) *StructFieldsMap {
 	if it.IsInvalidOrEmptyLength() {
-		return New.FieldsMap.Invalid()
+		return New.StructFieldsMap.Invalid()
 	}
 
 	return it.newFieldsMap(
@@ -709,7 +709,7 @@ func (it *StructFieldsMap) FilterFuncMap(
 func (it *StructFieldsMap) newFieldsMap(
 	wrappersMap map[string]*Wrapper,
 ) *StructFieldsMap {
-	return New.FieldsMap.UsingRawParams(
+	return New.StructFieldsMap.UsingRawParams(
 		it.RawAnyValue,
 		it.Kind,
 		it.ReflectValue,

@@ -70,7 +70,7 @@ func TestFieldMap() {
 		},
 	}
 
-	f := reflectfield.New.FieldsMap.Any(1, &t)
+	f := reflectfield.New.StructFieldsMap.Any(1, &t)
 
 	aw := f.GetWrapper("a")
 

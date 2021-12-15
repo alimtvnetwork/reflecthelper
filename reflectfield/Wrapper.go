@@ -42,7 +42,7 @@ func (it *Wrapper) ExpandValueToFieldsMap() *StructFieldsMap {
 	}
 
 	return New.
-		FieldsMap.
+		StructFieldsMap.
 		UsingReflectValDefault(
 			it.Value.Interface(),
 			it.Value)
