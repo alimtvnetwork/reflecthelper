@@ -5,7 +5,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectcopier"
+	"gitlab.com/auk-go/reflecthelper/reflectcopier"
 )
 
 // TODO: Sample copy cases, need to organize tests

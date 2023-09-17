@@ -1,9 +1,9 @@
 package reflectreq
 
-import "gitlab.com/evatix-go/reflecthelper/reflectfield"
+import "gitlab.com/auk-go/reflecthelper/reflectwrapper"
 
 var (
-	defaultPublicValueGetter = func(wrapper *reflectfield.Wrapper) (val interface{}) {
+	defaultPublicValueGetter = func(wrapper *reflectwrapper.FieldWrapper) (val interface{}) {
 		if wrapper == nil || !wrapper.IsPublic {
 			return nil
 		}
@@ -11,7 +11,7 @@ var (
 		return wrapper.PublicValue()
 	}
 
-	defaultAllValueGetter = func(wrapper *reflectfield.Wrapper) (val interface{}) {
+	defaultAllValueGetter = func(wrapper *reflectwrapper.FieldWrapper) (val interface{}) {
 		if wrapper == nil {
 			return nil
 		}

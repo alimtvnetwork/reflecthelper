@@ -5,7 +5,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 func Test_ComplexStruct(t *testing.T) {
@@ -43,7 +43,7 @@ func Test_ComplexStruct(t *testing.T) {
 		},
 	}
 
-	fm := reflectfield.New.StructFieldsMap.Any(LevelAll, ms)
+	fm := reflectwrapper.New.StructFieldsMap.Any(LevelAll, ms)
 
 	Convey("Complex struct with multiple fields", t, func() {
 		Convey("Should initialize all fields", func() {

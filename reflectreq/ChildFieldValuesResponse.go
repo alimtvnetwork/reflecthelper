@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"strings"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
 )
 
 type ChildFieldValuesResponse struct {

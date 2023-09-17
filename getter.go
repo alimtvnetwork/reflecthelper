@@ -7,9 +7,9 @@ import (
 	"strings"
 	"unsafe"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/internal/reflectmath"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/internal/reflectmath"
 )
 
 type getter struct {
@@ -38,7 +38,7 @@ func (g *getter) AddError(err string) {
 	g.errs = append(g.errs, err)
 }
 
-func (g *getter) Get(from, to interface{}) error {
+func (g *getter) SetFromTo(from, to interface{}) error {
 	if from == nil {
 		return nil
 	}

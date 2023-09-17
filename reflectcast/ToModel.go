@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"unsafe"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/internal/fieldname"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/internal/fieldname"
 )
 
 // ToModel assigns each field in model struct with the corresponding fields from the actual struct

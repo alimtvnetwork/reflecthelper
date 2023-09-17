@@ -2,6 +2,9 @@ package reflectfields
 
 import "reflect"
 
+// GetFieldsMapUsingReflect
+//
+// Use reflect.ValueOf(Anything) to get reflect.Value
 func GetFieldsMapUsingReflect(
 	rv reflect.Value,
 ) map[string]reflect.StructField {

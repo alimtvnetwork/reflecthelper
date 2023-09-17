@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
 )
 
 type MismatchType struct {
-	FieldQueryName   string
+	FieldQueryName   string // F1.F2.F3
 	Actual, Expected reflect.Type
 }
 

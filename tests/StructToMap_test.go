@@ -5,7 +5,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectfields"
+	"gitlab.com/auk-go/reflecthelper/reflectfields"
 )
 
 type args struct {

@@ -207,6 +207,14 @@ func (e Enhance) IsUnsignedInteger() bool {
 		e == Uint64
 }
 
+func (e Enhance) IsPositiveInteger() bool {
+	return e == Uint ||
+		e == Uint8 ||
+		e == Uint16 ||
+		e == Uint32 ||
+		e == Uint64
+}
+
 // IsStructOrInterface
 //
 // uint, uint8, 16, 32, 64

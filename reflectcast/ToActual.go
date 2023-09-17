@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"unsafe"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/internal/fieldname"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/internal/fieldname"
 )
 
 // ToActual assigns each field in actual struct with the
@@ -15,9 +15,10 @@ import (
 // with the same name and same type
 //
 // Contract violation:
-//		we are assigning from model which should have only exported
-// 		fields. But it turns out we've got an unexported field here.
-// 		let's register error and ignore this field
+//
+//	we are assigning from model which should have only exported
+//	fields. But it turns out we've got an unexported field here.
+//	let's register error and ignore this field
 func ToActual(model, actualPtr interface{}) (*FieldsErrorMap, error) {
 	actualValue := reflect.ValueOf(actualPtr)
 

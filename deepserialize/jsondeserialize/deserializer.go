@@ -4,11 +4,11 @@ import (
 	"reflect"
 	"unsafe"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
-	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
-	"gitlab.com/evatix-go/reflecthelper/reflecttype"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/defaulterr"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/reflecterrs"
+	"gitlab.com/auk-go/reflecthelper/reflecttype"
 )
 
 // what is the basic idea?
@@ -33,10 +33,10 @@ import (
 // at the address of destinationValue and assign `value` to it
 //
 // Returns : error
-//  - If the types are different and not convertible
+//   - If the types are different and not convertible
 //
 // Conditions (for panic):
-//  - value must be readable
+//   - value must be readable
 func createAndSetValueAt(destinationValue, srcValue reflect.Value) error {
 	destinationType := destinationValue.Type()
 	srcType := srcValue.Type()
@@ -255,10 +255,10 @@ func decodeSlice(jsonSlice *[]interface{}, userSlice reflect.Value) *reflecterrs
 	return errDecodeSlice
 }
 
-// Everything is wrapped into a map of {
-//		Value:
-// 		ThisType:
-// }
+//	Everything is wrapped into a map of {
+//			Value:
+//			ThisType:
+//	}
 func decodeAny(jsonMap map[string]interface{}, rv reflect.Value) *reflecterrs.Wrapper {
 	errDecodeAny := reflecterrs.New()
 

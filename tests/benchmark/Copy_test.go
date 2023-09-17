@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectcopier"
+	"gitlab.com/auk-go/reflecthelper/reflectcopier"
 )
 
 // sample benchmark

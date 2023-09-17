@@ -5,13 +5,13 @@ import (
 	"testing"
 
 	"github.com/smartystreets/goconvey/convey"
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 func Test_PrimitiveTypeNotValid(t *testing.T) {
 	es := "1"
 
-	fm := reflectfield.New.StructFieldsMap.Any(Level1, es)
+	fm := reflectwrapper.New.StructFieldsMap.Any(Level1, es)
 
 	convey.Convey("Primitive type with no fields will be invalid", t, func() {
 		convey.Convey("Should be invalid", func() {
@@ -33,7 +33,7 @@ func Test_EmptyStructValid(t *testing.T) {
 	type EmptyStruct struct{}
 	es := EmptyStruct{}
 
-	fm := reflectfield.New.StructFieldsMap.Any(Level1, es)
+	fm := reflectwrapper.New.StructFieldsMap.Any(Level1, es)
 
 	convey.Convey("Empty struct with no fields", t, func() {
 		convey.Convey("Should be invalid", func() {

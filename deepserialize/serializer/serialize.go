@@ -5,11 +5,11 @@ package serializer
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/isreflect"
-	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
-	"gitlab.com/evatix-go/reflecthelper/reflecttype"
+	"gitlab.com/auk-go/reflecthelper/internal/defaulterr"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/isreflect"
+	"gitlab.com/auk-go/reflecthelper/reflecterrs"
+	"gitlab.com/auk-go/reflecthelper/reflecttype"
 )
 
 // will decide later whether should we keep this
@@ -133,7 +133,7 @@ func encodeAny(rv reflect.Value) (*reflecttype.Arbitrary, *reflecterrs.Wrapper) 
 func encodeMap(mapValue reflect.Value) (*reflecttype.GenericMap, *reflecterrs.Wrapper) {
 	encodeMapErr := reflecterrs.New()
 
-	resultEntrySlice := make([]*reflecttype.KeyValuePair, mapValue.Len())
+	resultEntrySlice := make([]reflecttype.KeyValuePair, mapValue.Len())
 	mapIter := mapValue.MapRange()
 
 	i := 0
@@ -155,7 +155,7 @@ func encodeMap(mapValue reflect.Value) (*reflecttype.GenericMap, *reflecterrs.Wr
 			continue
 		}
 
-		resultEntrySlice[i] = &reflecttype.KeyValuePair{
+		resultEntrySlice[i] = reflecttype.KeyValuePair{
 			Key:   key,
 			Value: value,
 		}
@@ -164,7 +164,7 @@ func encodeMap(mapValue reflect.Value) (*reflecttype.GenericMap, *reflecterrs.Wr
 	}
 
 	genericMap := &reflecttype.GenericMap{
-		ResultKeyValuePairSlice: &resultEntrySlice,
+		ResultKeyValuePairSlice: resultEntrySlice,
 		ReflectionType:          mapValue.Kind().String(),
 	}
 

@@ -4,12 +4,13 @@ import (
 	"fmt"
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
 )
 
 type MismatchTagStruct struct {
-	FieldQueryName, Expected string
-	Actual                   reflect.StructTag
+	FieldQueryName string // "Field1.Field2.Field3"
+	Expected       string
+	Actual         reflect.StructTag
 }
 
 func (it MismatchTagStruct) String() string {

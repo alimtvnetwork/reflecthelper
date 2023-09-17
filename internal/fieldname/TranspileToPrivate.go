@@ -3,7 +3,7 @@ package fieldname
 import (
 	"unicode"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
+	"gitlab.com/auk-go/reflecthelper/internal/defaulterr"
 )
 
 func TranspileToPrivate(fieldName string) (string, error) {

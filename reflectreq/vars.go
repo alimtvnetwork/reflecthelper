@@ -3,7 +3,7 @@ package reflectreq
 var (
 	// ChildResponseOf
 	//
-	//  Get nested field quires response results
+	//  SetFromTo nested field quires response results
 	//  using request.
 	//
 	// fieldQuery : field1.field2.field3.field4

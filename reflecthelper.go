@@ -4,18 +4,18 @@ import (
 	"fmt"
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
 )
 
 func GetTypeName(any interface{}) string {
 	return fmt.Sprintf(consts.SprintFTypeFormat, any)
 }
 
-// Calls GetElementTypeMaxTry with maxTries 4
+// GetElementType Calls GetElementTypeMaxTry with maxTries 4
 //
 // Examples:
-//  - Cite : https://stackoverflow.com/a/39468423
-//  - https://play.golang.org/p/hRQmtclUqkx
+//   - Cite : https://stackoverflow.com/a/39468423
+//   - https://play.golang.org/p/hRQmtclUqkx
 func GetElementType(any interface{}) reflect.Type {
 	if any == nil {
 		return nil
@@ -24,11 +24,11 @@ func GetElementType(any interface{}) reflect.Type {
 	return GetElementTypeMaxTry(any, consts.N4)
 }
 
-// Get actual element type by reducing type by ptr, slice, interface
+// GetElementTypeMaxTry actual element type by reducing type by ptr, slice, interface
 //
 // Examples:
-//  - Cite : https://stackoverflow.com/a/39468423
-//  - https://play.golang.org/p/hRQmtclUqkx
+//   - Cite : https://stackoverflow.com/a/39468423
+//   - https://play.golang.org/p/hRQmtclUqkx
 func GetElementTypeMaxTry(
 	any interface{},
 	maxTries int,
@@ -49,11 +49,11 @@ func GetElementTypeMaxTry(
 	return nil
 }
 
-// Get actual element type by reducing type by ptr, slice, interface
+// GetElementTypesMaxTry actual element type by reducing type by ptr, slice, interface
 //
 // Examples:
-//  - Cite : https://stackoverflow.com/a/39468423
-//  - https://play.golang.org/p/UswVNOUcjZi
+//   - Cite : https://stackoverflow.com/a/39468423
+//   - https://play.golang.org/p/UswVNOUcjZi
 func GetElementTypesMaxTry(
 	any interface{}, maxTries int,
 ) (

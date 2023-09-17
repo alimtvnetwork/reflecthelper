@@ -1,6 +1,6 @@
 package reflecterrs
 
-import "gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
+import "gitlab.com/auk-go/reflecthelper/internal/defaulterr"
 
 func New() *Wrapper {
 	return Empty()
