@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/smartystreets/goconvey/convey"
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 func Test_StructWithPtrField(t *testing.T) {
@@ -14,7 +14,7 @@ func Test_StructWithPtrField(t *testing.T) {
 	}
 
 	es := MyStruct{new(int)}
-	fm := reflectfield.New.
+	fm := reflectwrapper.New.
 		StructFieldsMap.
 		Any(Level1, &es)
 

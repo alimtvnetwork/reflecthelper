@@ -4,6 +4,6 @@ package reflecttype
 //
 // Map stores map as a slice of KeyValuePair
 type GenericMap struct {
-	ResultKeyValuePairSlice *[]*KeyValuePair
+	ResultKeyValuePairSlice []KeyValuePair
 	ReflectionType          string
 }

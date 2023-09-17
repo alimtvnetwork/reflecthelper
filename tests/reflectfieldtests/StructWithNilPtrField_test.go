@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/smartystreets/goconvey/convey"
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 func Test_StructWithNilPtrField(t *testing.T) {
@@ -15,7 +15,7 @@ func Test_StructWithNilPtrField(t *testing.T) {
 
 	es := MyStruct{nil}
 
-	fm := reflectfield.New.StructFieldsMap.Any(LevelAll, &es)
+	fm := reflectwrapper.New.StructFieldsMap.Any(LevelAll, &es)
 
 	convey.Convey("Empty struct with 1 nil field", t, func() {
 		convey.Convey("Should be invalid", func() {

@@ -3,7 +3,7 @@ package deepserialize
 import (
 	"encoding/json"
 
-	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
+	"gitlab.com/auk-go/reflecthelper/reflecterrs"
 )
 
 // EncodeJSON encodes any object to generic types and then

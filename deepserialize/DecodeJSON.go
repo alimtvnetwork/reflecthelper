@@ -3,8 +3,8 @@ package deepserialize
 import (
 	"encoding/json"
 
-	"gitlab.com/evatix-go/reflecthelper/deepserialize/jsondeserialize"
-	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
+	"gitlab.com/auk-go/reflecthelper/deepserialize/jsondeserialize"
+	"gitlab.com/auk-go/reflecthelper/reflecterrs"
 )
 
 // DecodeJSON decodes raw data to object

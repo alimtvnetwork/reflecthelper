@@ -3,7 +3,7 @@ package defaulterr
 import (
 	"errors"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
 )
 
 var (

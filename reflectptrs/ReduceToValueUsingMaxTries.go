@@ -3,7 +3,7 @@ package reflectptrs
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
 )
 
 func ReduceToValueUsingMaxTries(

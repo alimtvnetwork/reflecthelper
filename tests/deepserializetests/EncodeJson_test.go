@@ -5,7 +5,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"gitlab.com/evatix-go/reflecthelper/deepserialize"
+	"gitlab.com/auk-go/reflecthelper/deepserialize"
 )
 
 // TODO: organize the tests

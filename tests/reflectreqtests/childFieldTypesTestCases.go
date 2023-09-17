@@ -3,7 +3,7 @@ package reflectreqtests
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectreq"
+	"gitlab.com/auk-go/reflecthelper/reflectreq"
 )
 
 var (

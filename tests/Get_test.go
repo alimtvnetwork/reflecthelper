@@ -5,7 +5,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"gitlab.com/evatix-go/reflecthelper"
+	"gitlab.com/auk-go/reflecthelper"
 )
 
 // TODO: Need to organize tests
@@ -15,9 +15,9 @@ func Test_Get_Int(t *testing.T) {
 	var to int
 
 	// act
-	err := reflecthelper.Get(nil, &from, &to)
+	err := reflecthelper.SetFromTo(nil, &from, &to)
 
-	Convey("Get int", t, func() {
+	Convey("SetFromTo int", t, func() {
 		Convey("Error is nil", func() {
 			// assert
 			So(err, ShouldBeNil)
@@ -66,9 +66,9 @@ func TestGet_SameStruct(t *testing.T) {
 
 	var cpy T
 
-	err := reflecthelper.Get(nil, original, &cpy)
+	err := reflecthelper.SetFromTo(nil, original, &cpy)
 
-	Convey("Get from same struct", t, func() {
+	Convey("SetFromTo from same struct", t, func() {
 		Convey("Err should be nil", func() {
 			So(err, ShouldBeNil)
 		})
@@ -96,9 +96,9 @@ func Test_Get_SameStructFieldName(t *testing.T) {
 
 	var cpy T2
 
-	err := reflecthelper.Get(nil, original, &cpy)
+	err := reflecthelper.SetFromTo(nil, original, &cpy)
 
-	Convey("Get from different struct, but same name and field", t, func() {
+	Convey("SetFromTo from different struct, but same name and field", t, func() {
 		Convey("Err should be nil", func() {
 			So(err, ShouldBeNil)
 		})
@@ -127,15 +127,15 @@ func Test_Get_SameStructFieldNameButDifferentType(t *testing.T) {
 
 	var cpy T2
 
-	err := reflecthelper.Get(nil, original, &cpy)
+	err := reflecthelper.SetFromTo(nil, original, &cpy)
 
-	Convey("Get from different struct, but same name filed but different type", t, func() {
+	Convey("SetFromTo from different struct, but same name filed but different type", t, func() {
 		Convey("Err should be nil", func() {
 			So(err, ShouldBeNil)
 		})
 		Convey("Fields should be equal", func() {
 			So(cpy.a, ShouldEqual, "")
-			So(cpy.b, ShouldEqual, nil)
+			So(cpy.b, ShouldEqual, []int(nil))
 		})
 	})
 }
@@ -156,9 +156,9 @@ func Test_Get_PointerInStruct(t *testing.T) {
 
 	var cpy T2
 
-	err := reflecthelper.Get(nil, original, &cpy)
+	err := reflecthelper.SetFromTo(nil, original, &cpy)
 
-	Convey("Get from different struct, but same name and field", t, func() {
+	Convey("SetFromTo from different struct, but same name and field", t, func() {
 		Convey("Err should be nil", func() {
 			So(err, ShouldBeNil)
 		})
@@ -186,11 +186,11 @@ func Test_Get_FieldTypeMismatchPanic(t *testing.T) {
 
 	opt := reflecthelper.NewReflectGetOptions(false, true)
 
-	Convey("Get from different struct, but same name but different field type", t, func() {
+	Convey("SetFromTo from different struct, but same name but different field type", t, func() {
 		Convey("Panic option set, should panic", func() {
 			So(
 				func() {
-					_ = reflecthelper.Get(opt, original, &cpy)
+					_ = reflecthelper.SetFromTo(opt, original, &cpy)
 				},
 				ShouldPanicWith,
 				"can not convert from string to int",
@@ -214,9 +214,9 @@ func Test_Get_FieldTypeMismatchErr(t *testing.T) {
 
 	var cpy T2
 
-	err := reflecthelper.GetSafe(original, &cpy)
+	err := reflecthelper.SetFromToSafe(original, &cpy)
 
-	Convey("Get from different struct, but same name but different field type", t, func() {
+	Convey("SetFromTo from different struct, but same name but different field type", t, func() {
 		Convey("Should return error", func() {
 			So(err, ShouldNotBeNil)
 			So(err, ShouldBeError, "can not convert from string to int")

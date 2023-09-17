@@ -1,8 +1,8 @@
 package deepserialize
 
 import (
-	"gitlab.com/evatix-go/reflecthelper/deepserialize/serializer"
-	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
+	"gitlab.com/auk-go/reflecthelper/deepserialize/serializer"
+	"gitlab.com/auk-go/reflecthelper/reflecterrs"
 )
 
 // Decode decodes generic type data to real object

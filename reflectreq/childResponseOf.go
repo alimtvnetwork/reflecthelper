@@ -1,7 +1,7 @@
 package reflectreq
 
 import (
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 type childResponseOf struct{}
@@ -9,7 +9,7 @@ type childResponseOf struct{}
 func (it *childResponseOf) Tags(
 	request *ChildFieldTagsExpectationRequest,
 ) *ChildFieldTagsResponse {
-	fieldsMap := reflectfield.
+	fieldsMap := reflectwrapper.
 		New.
 		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)
@@ -51,7 +51,7 @@ func (it *childResponseOf) Tags(
 func (it *childResponseOf) TagsString(
 	request *ChildFieldTagsExpectationRequest,
 ) *ChildFieldTagsStringResponse {
-	fieldsMap := reflectfield.
+	fieldsMap := reflectwrapper.
 		New.
 		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)
@@ -110,7 +110,7 @@ func (it *childResponseOf) TypesUsingValues(
 func (it *childResponseOf) Types(
 	request *ChildFieldTypesExpectationRequest,
 ) *ChildFieldTypesResponse {
-	fieldsMap := reflectfield.
+	fieldsMap := reflectwrapper.
 		New.
 		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)
@@ -166,10 +166,10 @@ func (it *childResponseOf) PublicValues(
 }
 
 func (it *childResponseOf) ValuesUsingFunc(
-	valuesProcessorFunc func(wrapper *reflectfield.Wrapper) (val interface{}),
+	valuesProcessorFunc func(wrapper *reflectwrapper.FieldWrapper) (val interface{}),
 	request *ChildFieldValuesExpectationRequest,
 ) *ChildFieldValuesResponse {
-	fieldsMap := reflectfield.
+	fieldsMap := reflectwrapper.
 		New.
 		StructFieldsMap.
 		AnyDefault(request.RawInputStruct)

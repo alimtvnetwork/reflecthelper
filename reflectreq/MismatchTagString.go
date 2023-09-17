@@ -3,11 +3,11 @@ package reflectreq
 import (
 	"fmt"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
 )
 
 type MismatchTagString struct {
-	FieldQueryName   string
+	FieldQueryName   string // "Field1.Field2.Field3"
 	Actual, Expected string
 }
 

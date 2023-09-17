@@ -3,8 +3,8 @@ package reflectfields
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/consts"
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/internal/consts"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 // GetNullFieldsUsingReflectVal
@@ -15,7 +15,7 @@ import (
 func GetNullFieldsUsingReflectVal(
 	reflectVal reflect.Value,
 	level int,
-) *reflectfield.SimpleHashset {
+) *reflectwrapper.SimpleHashset {
 	structType := reflectVal.Type()
 	structValueKind := reflectVal.Kind()
 	hasLevel := level > consts.Invalid
@@ -34,11 +34,11 @@ func GetNullFieldsUsingReflectVal(
 	}
 
 	if !structValue.IsValid() || structValueKind != reflect.Struct {
-		return reflectfield.Empty.SimpleHashset()
+		return reflectwrapper.Empty.SimpleHashset()
 	}
 
 	structNumFields := structType.NumField()
-	hashset := reflectfield.New.SimpleHashset.Cap(structNumFields)
+	hashset := reflectwrapper.New.SimpleHashset.Cap(structNumFields)
 	var fieldValue reflect.Value
 	var fieldType reflect.StructField
 

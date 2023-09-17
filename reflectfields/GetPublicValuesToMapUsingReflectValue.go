@@ -3,7 +3,7 @@ package reflectfields
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
 )
 
 // GetPublicValuesToMapUsingReflectValue only returns exported or public fields map value information.

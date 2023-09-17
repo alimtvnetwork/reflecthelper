@@ -4,10 +4,10 @@ import (
 	"reflect"
 	"unsafe"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
-	"gitlab.com/evatix-go/reflecthelper/internal/errmsg"
-	"gitlab.com/evatix-go/reflecthelper/reflecterrs"
-	"gitlab.com/evatix-go/reflecthelper/reflecttype"
+	"gitlab.com/auk-go/reflecthelper/internal/defaulterr"
+	"gitlab.com/auk-go/reflecthelper/internal/errmsg"
+	"gitlab.com/auk-go/reflecthelper/reflecterrs"
+	"gitlab.com/auk-go/reflecthelper/reflecttype"
 )
 
 func setUnexportedField(field reflect.Value, interfaceValue interface{}) error {
@@ -38,22 +38,22 @@ func decodeMap(genericMap *reflecttype.GenericMap, rv reflect.Value) *reflecterr
 
 	if genericMap == nil ||
 		genericMap.ResultKeyValuePairSlice == nil ||
-		len(*genericMap.ResultKeyValuePairSlice) == 0 {
+		len(genericMap.ResultKeyValuePairSlice) == 0 {
 		errDecodeMap.Add(defaulterr.GenericMapIsNil)
 
 		return errDecodeMap
 	}
 
 	resultMapEntrySlice := genericMap.ResultKeyValuePairSlice
-	sliceLen := len(*resultMapEntrySlice)
+	sliceLen := len(resultMapEntrySlice)
 
 	newMap := reflect.MakeMap(rv.Type())
 	mapKeyType := newMap.Type().Key()
 	mapValueType := newMap.Type().Elem()
 
 	for i := 0; i < sliceLen; i++ {
-		key := (*resultMapEntrySlice)[i].Key
-		value := (*resultMapEntrySlice)[i].Value
+		key := resultMapEntrySlice[i].Key
+		value := resultMapEntrySlice[i].Value
 
 		if key == nil {
 			continue

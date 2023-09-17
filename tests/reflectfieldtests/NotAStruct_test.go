@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/smartystreets/goconvey/convey"
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 // Test_NotAStruct
@@ -15,7 +15,7 @@ import (
 func Test_NotAStruct(t *testing.T) {
 	value := 75
 
-	fm := reflectfield.New.StructFieldsMap.Any(
+	fm := reflectwrapper.New.StructFieldsMap.Any(
 		LevelAll,
 		value)
 

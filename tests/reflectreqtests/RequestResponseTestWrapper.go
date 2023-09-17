@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"sort"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectreq"
+	"gitlab.com/auk-go/reflecthelper/reflectreq"
 )
 
 type RequestResponseTestWrapper struct {

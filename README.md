@@ -1,41 +1,19 @@
 ![](Logo)
 
-# reflecthelper
+# Reflecthelper
 
-Get Set Value dynamically
+Reflecton related everything, you want to get struct properties, method, invoke dynamically.
+Use this package. The best reflect package ever.
+
+If not the best let me know.
 
 ## Git Clone
 
-`git clone https://gitlab.com/evatix-go/reflecthelper.git`
-
-### 2FA enabled, for linux
-
-`git clone https://[YourGitLabUserName]:[YourGitlabAcessTokenGenerateFromGitlabsTokens]@gitlab.com/evatix-go/reflecthelper.git`
-
-### Prerequisites
-
-- Update git to latest 2.29
-- Update or install the latest of Go 1.15.2
-- Either add your ssh key to your gitlab account
-- Or, use your access token to clone it.
+`git clone https://gitlab.com/auk-go/reflecthelper.git`
 
 ## Installation
 
-`go get gitlab.com/evatix-go/reflecthelper`
-
-### Go get issue for private package
-
-- Update git to 2.29
-- Enable go modules. (Windows : `go env -w GO111MODULE=on`, Unix : `export GO111MODULE=on`)
-- Add `gitlab.com/evatix-go` to go env private
-
-To set for Windows:
-
-`go env -w GOPRIVATE=[AddExistingOnes;]gitlab.com/evatix-go`
-
-To set for Unix:
-
-`expoort GOPRIVATE=[AddExistingOnes;]gitlab.com/evatix-go`
+`go get gitlab.com/auk-go/reflecthelper`
 
 ## Why `reflecthelper`?
 
@@ -43,14 +21,6 @@ To set for Unix:
 
 ```go
 package main
-
-import (
-    "fmt"
-    "log"
-    "reflect"
-
-    "gitlab.com/evatix-go/reflecthelper"
-)
 
 func main() {
     type SomeStruct struct {
@@ -90,15 +60,20 @@ Any other packages used
 ## Links
 
 * [go - Using reflect, how do you set the value of a struct field? - Stack Overflow](https://stackoverflow.com/questions/6395076/using-reflect-how-do-you-set-the-value-of-a-struct-field/6396678#6396678)
+* [Learning to Use Go Reflection. Post 5 in a Series on Go | by Jon Bodner | Capital One Tech | Medium](https://medium.com/capital-one-tech/learning-to-use-go-reflection-822a0aed74b7)
+* [Reflect in Golang - Scaler Topics](https://www.scaler.com/topics/golang/reflect-in-golang)
+  * https://stackoverflow.com/a/59831691
 
 ## Issues
 
-- [Create your issues](https://gitlab.com/evatix-go/reflecthelper/-/issues)
+- [Create your issues](https://gitlab.com/auk-go/reflecthelper/-/issues)
 
 ## Notes
 
 ## Contributors
 
+- [Alim Ul Karim](https://www.google.com/search?q=Alim+Ul+Karim)
+
 ## License
 
-[Evatix MIT License](/LICENSE)
+[MIT License](/LICENSE)

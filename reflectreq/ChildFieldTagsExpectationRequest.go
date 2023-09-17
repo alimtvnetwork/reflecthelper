@@ -2,7 +2,7 @@ package reflectreq
 
 type ChildFieldTagsExpectationRequest struct {
 	RawInputStruct            interface{}
-	FieldsNameQueryRequestMap map[string]string // Key =>"Field1.Field2.Field3" (Field name query), Value => Tag Struct Name
+	FieldsNameQueryRequestMap map[string]string // Key =>"Field1.Field2.Field3" (Field name query), Value => Tag Struct Name (as expected)
 }
 
 func (it *ChildFieldTagsExpectationRequest) Length() int {

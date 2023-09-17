@@ -2,7 +2,9 @@ package isreflect
 
 import "reflect"
 
-// Primitive function returns true if the kind passed to it is one of the
+// Primitive
+//
+// function returns true if the kind passed to it is one of the
 // primitive types (boolean, int, uint, float, string)
 func Primitive(kind reflect.Kind) bool {
 	switch kind {

@@ -1,7 +1,7 @@
 package reflecttype
 
 import (
-	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
+	"gitlab.com/auk-go/reflecthelper/internal/defaulterr"
 )
 
 type Arbitrary struct {

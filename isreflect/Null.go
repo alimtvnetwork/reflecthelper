@@ -2,6 +2,10 @@ package isreflect
 
 import "reflect"
 
+// Null
+//
+// chan, func, interface, map, pointer, or slice check if rv is nullable
+// rest it is false.
 func Null(rv reflect.Value) bool {
 	// chan, func, interface, map, pointer, or slice
 	// are nullable

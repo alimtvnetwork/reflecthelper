@@ -5,7 +5,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectcast"
+	"gitlab.com/auk-go/reflecthelper/reflectcast"
 )
 
 func getActualStruct(i int) interface{} {

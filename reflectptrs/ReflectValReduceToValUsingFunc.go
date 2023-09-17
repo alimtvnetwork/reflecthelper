@@ -3,12 +3,12 @@ package reflectptrs
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/internal/defaulterr"
+	"gitlab.com/auk-go/reflecthelper/internal/defaulterr"
 )
 
 // isKindSkipFunc return true when want to skip for reduction
 // Examples can be
-//  - For ptr reduce return true for isKindSkipFunc -> kind == reflect.Ptr
+//   - For ptr reduce return true for isKindSkipFunc -> kind == reflect.Ptr
 func ReflectValReduceToValUsingFunc(
 	initialValue *reflect.Value,
 	isKindSkipFunc func(kind reflect.Kind) bool,

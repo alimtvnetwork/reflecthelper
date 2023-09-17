@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/smartystreets/goconvey/convey"
-	"gitlab.com/evatix-go/reflecthelper/reflectreq"
+	"gitlab.com/auk-go/reflecthelper/reflectreq"
 )
 
 func Test_ChildFieldTypesExpectationRequest(t *testing.T) {

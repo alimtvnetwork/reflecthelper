@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/smartystreets/goconvey/convey"
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 func Test_StructWithOneElement(t *testing.T) {
@@ -14,7 +14,7 @@ func Test_StructWithOneElement(t *testing.T) {
 
 	ms := MyStruct{"Hello World"}
 
-	fm := reflectfield.New.StructFieldsMap.Any(Level1, ms)
+	fm := reflectwrapper.New.StructFieldsMap.Any(Level1, ms)
 
 	convey.Convey("Struct with one element", t, func() {
 		convey.Convey("Should initialize all fields", func() {

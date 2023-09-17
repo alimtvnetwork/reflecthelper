@@ -3,7 +3,7 @@ package reflectfields
 import (
 	"reflect"
 
-	"gitlab.com/evatix-go/reflecthelper/reflectfield"
+	"gitlab.com/auk-go/reflecthelper/reflectwrapper"
 )
 
 // GetNullFields
@@ -12,7 +12,7 @@ import (
 func GetNullFields(
 	any interface{},
 	level int,
-) *reflectfield.SimpleHashset {
+) *reflectwrapper.SimpleHashset {
 	rv := reflect.ValueOf(any)
 
 	return GetNullFieldsUsingReflectVal(rv, level)
